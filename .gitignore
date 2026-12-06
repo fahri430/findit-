@@ -6,3 +6,6 @@ target/
 .env
 uploads/
 hs_err_pid*.log
+.neon
+node_modules/
+.env.local
