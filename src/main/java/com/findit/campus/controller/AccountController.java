@@ -13,12 +13,39 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.List;
+
 @Controller
 public class AccountController {
+    private static final List<String> STUDY_PROGRAMS = List.of(
+            "Komunikasi Digital dan Media",
+            "Ekowisata",
+            "Teknologi Rekayasa Perangkat Lunak",
+            "Teknologi Rekayasa Komputer",
+            "Supervisor Jaminan Mutu Pangan",
+            "Manajemen Industri Jasa Makanan dan Gizi",
+            "Pemuliaan Tanaman dan Teknologi Benih",
+            "Teknologi dan Manajemen Pembenihan Ikan",
+            "Teknologi dan Manajemen Ternak",
+            "Manajemen Agribisnis",
+            "Manajemen Industri",
+            "Analisis Kimia",
+            "Teknik dan Manajemen Lingkungan",
+            "Akuntansi",
+            "Paramedik Veteriner",
+            "Teknologi dan Manajemen Produksi Perkebunan",
+            "Teknologi Produksi dan Pengembangan Masyarakat Pertanian"
+    );
+
     private final AccountService accountService;
 
     public AccountController(AccountService accountService) {
         this.accountService = accountService;
+    }
+
+    @ModelAttribute("studyPrograms")
+    public List<String> studyPrograms() {
+        return STUDY_PROGRAMS;
     }
 
     @GetMapping("/profile")

@@ -2,20 +2,63 @@
 <html lang="id" xmlns:th="http://www.thymeleaf.org">
 <body>
 <header class="site-header" th:fragment="siteNav">
-    <a class="brand" th:href="@{/}" aria-label="FindIt Campus beranda">
-        <span class="brand-mark" aria-hidden="true">F</span>
-        <span>findit<span class="brand-dot">.</span><small> CAMPUS</small></span>
-    </a>
-    <nav class="main-nav" aria-label="Navigasi utama">
+    <div class="nav-brand-group">
+        <button class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-sidebar" data-nav-toggle>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <line x1="4" y1="7" x2="20" y2="7"></line>
+                <line x1="4" y1="12" x2="20" y2="12"></line>
+                <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <span class="nav-toggle-dot" th:if="${currentUser != null && unreadNotificationCount > 0}" aria-hidden="true"></span>
+        </button>
+        <a class="brand" th:href="@{/}" aria-label="FindIt Campus beranda">
+            <span class="brand-mark" aria-hidden="true">F</span>
+            <span>findit<span class="brand-dot">.</span><small> CAMPUS</small></span>
+        </a>
+    </div>
+
+    <div class="nav-backdrop" data-nav-backdrop hidden></div>
+
+    <nav id="mobile-sidebar" class="main-nav" aria-label="Navigasi utama" data-nav-sidebar>
+        <div class="sidebar-head">
+            <a class="brand" th:href="@{/}" aria-label="FindIt Campus beranda">
+                <span class="brand-mark" aria-hidden="true">F</span>
+                <span>findit<span class="brand-dot">.</span><small> CAMPUS</small></span>
+            </a>
+            <button class="sidebar-close" type="button" aria-label="Tutup menu navigasi" data-nav-close>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="sidebar-user" th:if="${currentUser != null}">
+            <span class="sidebar-avatar" aria-hidden="true" th:text="${!#strings.isEmpty(currentUser.fullName) ? #strings.toUpperCase(#strings.substring(currentUser.fullName, 0, 1)) : 'U'}">U</span>
+            <div class="sidebar-user-info">
+                <strong th:text="${currentUser.fullName}">Nama</strong>
+                <small th:text="${currentUser.email}">email@kampus.ac.id</small>
+            </div>
+        </div>
+
         <a th:href="@{/reports}">Jelajahi</a>
         <a th:if="${currentUser != null}" th:href="@{/my-reports}">Laporan saya</a>
         <a th:if="${currentUser != null}" th:href="@{/claims}">Klaim</a>
         <a th:if="${currentUser != null}" th:href="@{/notifications}" class="notification-link" aria-label="Notifikasi">
-            <span aria-hidden="true">♧</span> Notifikasi
+            Notifikasi
             <span class="notification-badge" th:if="${unreadNotificationCount > 0}" th:text="${unreadNotificationCount}">0</span>
         </a>
         <a th:if="${currentUser != null}" th:href="@{/profile}">Profil</a>
+
+        <div class="sidebar-footer">
+            <a th:if="${currentUser == null}" class="button button-outline button-full" th:href="@{/login}">Masuk</a>
+            <a th:if="${currentUser == null}" class="button button-primary button-full" th:href="@{/register}">Buat akun</a>
+            <form th:if="${currentUser != null}" th:action="@{/logout}" method="post">
+                <button class="button button-outline button-full" type="submit">Keluar</button>
+            </form>
+        </div>
     </nav>
+
     <div class="nav-actions">
         <a th:if="${currentUser == null}" class="nav-login" th:href="@{/login}">Masuk</a>
         <a th:if="${currentUser == null}" class="button button-small" th:href="@{/register}">Buat akun</a>
@@ -24,6 +67,49 @@
             <button class="nav-login button-link" type="submit">Keluar</button>
         </form>
     </div>
+
+    <script>
+        (function () {
+            const toggle = document.querySelector('[data-nav-toggle]');
+            const sidebar = document.querySelector('[data-nav-sidebar]');
+            const backdrop = document.querySelector('[data-nav-backdrop]');
+            const closeBtn = document.querySelector('[data-nav-close]');
+            if (!toggle || !sidebar || !backdrop || !closeBtn) return;
+
+            function setOpen(open) {
+                sidebar.classList.toggle('is-open', open);
+                backdrop.classList.toggle('is-open', open);
+                backdrop.hidden = !open;
+                document.body.classList.toggle('nav-open', open);
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+
+            toggle.addEventListener('click', function () {
+                setOpen(!sidebar.classList.contains('is-open'));
+            });
+            closeBtn.addEventListener('click', function () { setOpen(false); });
+            backdrop.addEventListener('click', function () { setOpen(false); });
+
+            sidebar.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () { setOpen(false); });
+            });
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && sidebar.classList.contains('is-open')) {
+                    setOpen(false);
+                    toggle.focus();
+                }
+            });
+
+            const mobileQuery = window.matchMedia('(max-width: 680px)');
+            function handleMediaChange(e) {
+                if (!e.matches) setOpen(false);
+            }
+            if (mobileQuery.addEventListener) {
+                mobileQuery.addEventListener('change', handleMediaChange);
+            }
+        })();
+    </script>
 </header>
 </body>
 </html>
