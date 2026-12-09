@@ -12,12 +12,11 @@
     <div th:replace="~{fragments/alerts :: messages}"></div>
     <section class="notification-list" th:if="${!notifications.isEmpty()}">
         <article class="notification-card" th:each="notification : ${notifications}" th:classappend="${notification.read ? '' : ' notification-unread'}">
-            <span class="notification-icon" aria-hidden="true">♧</span>
             <div class="notification-content"><p th:text="${notification.message}">Ada temuan yang mungkin cocok.</p><small th:text="${#temporals.format(notification.createdAt, 'dd MMM yyyy, HH:mm')}">Tanggal</small></div>
             <form th:action="@{/notifications/{id}/read(id=${notification.id})}" method="post"><button class="button button-outline button-small" type="submit">Lihat laporan</button></form>
         </article>
     </section>
-    <div class="empty-state" th:if="${notifications.isEmpty()}"><span class="empty-icon">♧</span><h3>Belum ada notifikasi</h3><p>Notifikasi kecocokan akan muncul di sini.</p><a class="button button-outline" th:href="@{/reports}">Jelajahi laporan</a></div>
+    <div class="empty-state" th:if="${notifications.isEmpty()}"><h3>Belum ada notifikasi</h3><p>Notifikasi kecocokan akan muncul di sini.</p><a class="button button-outline" th:href="@{/reports}">Jelajahi laporan</a></div>
 </main>
 </body>
 </html>
