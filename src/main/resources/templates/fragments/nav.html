@@ -50,6 +50,7 @@
 
         <div class="sidebar-footer">
             <a th:if="${currentUser == null}" class="button button-primary button-full" th:href="@{/login}">Login</a>
+            <a th:if="${currentUser == null}" class="button button-outline button-full" th:href="@{/register}">Daftar</a>
             <form th:if="${currentUser != null}" th:action="@{/logout}" method="post">
                 <button class="button button-outline button-full" type="submit">Keluar</button>
             </form>
@@ -106,6 +107,20 @@
             }
         })();
     </script>
+</header>
+
+<header class="site-header auth-header" th:fragment="authNav">
+    <div class="nav-brand-group">
+        <a class="nav-back" th:href="@{/}" aria-label="Kembali ke halaman awal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </a>
+        <a class="brand" th:href="@{/}" aria-label="FindIt beranda">
+            <span>findit<span class="brand-dot">.</span></span>
+        </a>
+    </div>
 </header>
 </body>
 </html>

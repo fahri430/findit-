@@ -8,10 +8,13 @@
     <link rel="stylesheet" th:href="@{/css/main.css}">
 </head>
 <body>
-<div th:replace="~{fragments/nav :: siteNav}"></div>
-<main class="auth-layout">
-    <div class="auth-decoration"><span class="auth-star">✳</span><p class="eyebrow">JADI BAGIAN DARI CERITA</p><h1>Kita saling bantu, <em>barang pun kembali.</em></h1><p>Buat akun untuk membagikan laporan dan mengklaim barang dengan aman.</p></div>
-    <section class="auth-card"><div class="auth-card-heading"><span class="step-badge">F</span><div><h2>Buat akun baru</h2><p>Hanya butuh beberapa detik.</p></div></div>
+<div th:replace="~{fragments/nav :: authNav}"></div>
+<main class="auth-layout auth-layout-single">
+    <div class="auth-page-header">
+        <h2>Buat akun baru</h2>
+        <p>Daftar hanya dalam beberapa detik</p>
+    </div>
+    <section class="auth-card">
         <div class="alert alert-error" th:if="${registrationError}" th:text="${registrationError}" role="alert"></div>
         <form th:action="@{/register}" th:object="${registrationForm}" method="post" class="stack-form">
             <label class="field"><span>Nama lengkap</span><input type="text" th:field="*{fullName}" autocomplete="name" maxlength="100" placeholder="Nama yang dikenal di kampus" required><small class="field-error" th:errors="*{fullName}"></small></label>
