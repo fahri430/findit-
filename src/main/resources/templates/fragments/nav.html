@@ -11,9 +11,8 @@
             </svg>
             <span class="nav-toggle-dot" th:if="${currentUser != null && unreadNotificationCount > 0}" aria-hidden="true"></span>
         </button>
-        <a class="brand" th:href="@{/}" aria-label="FindIt Campus beranda">
-            <span class="brand-mark" aria-hidden="true">F</span>
-            <span>findit<span class="brand-dot">.</span><small> CAMPUS</small></span>
+        <a class="brand" th:href="@{/}" aria-label="FindIt beranda">
+            <span>findit<span class="brand-dot">.</span></span>
         </a>
     </div>
 
@@ -21,9 +20,8 @@
 
     <nav id="mobile-sidebar" class="main-nav" aria-label="Navigasi utama" data-nav-sidebar>
         <div class="sidebar-head">
-            <a class="brand" th:href="@{/}" aria-label="FindIt Campus beranda">
-                <span class="brand-mark" aria-hidden="true">F</span>
-                <span>findit<span class="brand-dot">.</span><small> CAMPUS</small></span>
+            <a class="brand" th:href="@{/}" aria-label="FindIt beranda">
+                <span>findit<span class="brand-dot">.</span></span>
             </a>
             <button class="sidebar-close" type="button" aria-label="Tutup menu navigasi" data-nav-close>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
@@ -51,8 +49,7 @@
         <a th:if="${currentUser != null}" th:href="@{/profile}">Profil</a>
 
         <div class="sidebar-footer">
-            <a th:if="${currentUser == null}" class="button button-outline button-full" th:href="@{/login}">Masuk</a>
-            <a th:if="${currentUser == null}" class="button button-primary button-full" th:href="@{/register}">Buat akun</a>
+            <a th:if="${currentUser == null}" class="button button-primary button-full" th:href="@{/login}">Login</a>
             <form th:if="${currentUser != null}" th:action="@{/logout}" method="post">
                 <button class="button button-outline button-full" type="submit">Keluar</button>
             </form>
@@ -60,8 +57,7 @@
     </nav>
 
     <div class="nav-actions">
-        <a th:if="${currentUser == null}" class="nav-login" th:href="@{/login}">Masuk</a>
-        <a th:if="${currentUser == null}" class="button button-small" th:href="@{/register}">Buat akun</a>
+        <a th:if="${currentUser == null}" class="nav-login" th:href="@{/login}">Login</a>
         <span th:if="${currentUser != null}" class="user-greeting" th:text="${currentUser.fullName}">Nama</span>
         <form th:if="${currentUser != null}" th:action="@{/logout}" method="post">
             <button class="nav-login button-link" type="submit">Keluar</button>

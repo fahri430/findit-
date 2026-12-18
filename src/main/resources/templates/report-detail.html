@@ -59,6 +59,6 @@
         <form th:if="${isOwner and report.status.name() == 'CLAIMED'}" th:action="@{/reports/{id}/returned(id=${report.id})}" method="post"><button class="button button-primary button-full" type="submit">Tandai sudah dikembalikan ✓</button></form>
     </aside>
 </main>
-<footer class="site-footer"><a class="brand footer-brand" th:href="@{/}"><span class="brand-mark">F</span><span>findit<span class="brand-dot">.</span><small> CAMPUS</small></span></a><span>Barang yang kembali, satu cerita baik lagi.</span></footer>
+<footer class="site-footer"><a class="brand footer-brand" th:href="@{/}"><span>findit<span class="brand-dot">.</span></span></a><span>Barang yang kembali, satu cerita baik lagi.</span></footer>
 </body>
 </html>

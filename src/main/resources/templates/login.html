@@ -9,9 +9,12 @@
 </head>
 <body>
 <div th:replace="~{fragments/nav :: siteNav}"></div>
-<main class="auth-layout">
-    <div class="auth-decoration"><span class="auth-star">✳</span><p class="eyebrow">SENANG MELIHATMU LAGI</p><h1>Barang baik selalu <em>menemukan jalan.</em></h1><p>Masuk untuk mengelola laporan dan mengikuti kabar klaimmu.</p></div>
-    <section class="auth-card"><div class="auth-card-heading"><span class="step-badge">F</span><div><h2>Selamat datang</h2><p>Masuk ke akun FindIt kamu.</p></div></div>
+<main class="auth-layout auth-layout-single">
+    <div class="auth-page-header">
+        <h2>Selamat datang</h2>
+        <p>Masuk ke akun FindIt kamu.</p>
+    </div>
+    <section class="auth-card">
         <div th:replace="~{fragments/alerts :: messages}"></div>
         <form th:action="@{/login}" method="post" class="stack-form">
             <label class="field"><span>Email atau username</span><input type="text" name="email" autocomplete="username" placeholder="nama@kampus.ac.id atau admin" required autofocus></label>
@@ -21,6 +24,6 @@
         <p class="auth-switch">Belum punya akun? <a th:href="@{/register}">Daftar gratis</a></p>
     </section>
 </main>
-<footer class="site-footer"><a class="brand footer-brand" th:href="@{/}"><span class="brand-mark">F</span><span>findit<span class="brand-dot">.</span><small> CAMPUS</small></span></a><span>Komunitas kampus, saling bantu.</span></footer>
+<footer class="site-footer"><a class="brand footer-brand" th:href="@{/}"><span>findit<span class="brand-dot">.</span></span></a><span>Komunitas kampus, saling bantu.</span></footer>
 </body>
 </html>
