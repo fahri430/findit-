@@ -103,15 +103,15 @@
             const barHeight = (value / maxValue) * (plotHeight - 22);
             const x = left + index * step + (step - barWidth) / 2;
             const y = top + plotHeight - barHeight;
-            context.fillStyle = '#438b75';
+            context.fillStyle = '#263C92';
             context.beginPath();
             context.roundRect(x, y, barWidth, barHeight, 5);
             context.fill();
-            context.fillStyle = '#53615d';
+            context.fillStyle = '#281F1E';
             context.fillText(String(value), x + barWidth / 2, Math.max(top + 12, y - 6));
             context.fillText(data.labels[index], x + barWidth / 2, height - 12);
         });
-        context.strokeStyle = '#e5ece8';
+        context.strokeStyle = '#e4e6f0';
         context.beginPath();
         context.moveTo(left, top + plotHeight);
         context.lineTo(width - right, top + plotHeight);
