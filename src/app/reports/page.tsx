@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { ReportCard } from "@/components/ReportCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ITEM_CATEGORIES, ItemCategory, ReportType } from "@/lib/constants";
-import { getLocations, searchReports } from "@/lib/queries";
+import { getExploreStats, getLocations, searchReports } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +22,7 @@ export default async function ReportsPage({
     category?: string;
     location?: string;
     date?: string;
+    sort?: string;
     success?: string;
     error?: string;
   }>;
@@ -35,15 +36,18 @@ export default async function ReportsPage({
     : "";
   const locationId = /^\d+$/.test(params.location ?? "") ? Number(params.location) : undefined;
   const selectedDate = params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date) ? params.date : "";
-  const [reports, locations] = await Promise.all([
-    searchReports(queryText, selectedType, selectedCategory, locationId, selectedDate),
+  const selectedSort = params.sort === "oldest" ? "oldest" : "latest";
+  const hasCriteria = Boolean(queryText.trim() || selectedType || selectedCategory || locationId || selectedDate);
+  const [reports, locations, stats] = await Promise.all([
+    searchReports(queryText, selectedType, selectedCategory, locationId, selectedDate, selectedSort),
     getLocations(),
+    getExploreStats(),
   ]);
 
   return (
     <>
       <SiteHeader />
-      <main className="page-shell">
+      <main className="page-shell reports-page-shell">
         <form className="search-panel" action="/reports" method="get">
           <label className="search-field">
             <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
@@ -55,9 +59,20 @@ export default async function ReportsPage({
               aria-label="Cari nama barang atau lokasi"
             />
           </label>
+          <details className="report-sort">
+            <summary aria-label="Urutkan laporan" title="Urutkan laporan">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M7 19V5m0 0L3.5 8.5M7 5l3.5 3.5M17 5v14m0 0 3.5-3.5M17 19l-3.5-3.5"></path></svg>
+            </summary>
+            <div className="report-sort-panel">
+              <strong>Urutkan laporan</strong>
+              <label><input type="radio" name="sort" value="latest" defaultChecked={selectedSort === "latest"} /> Terbaru</label>
+              <label><input type="radio" name="sort" value="oldest" defaultChecked={selectedSort === "oldest"} /> Terlama</label>
+              <button className="button button-primary button-small" type="submit">Terapkan</button>
+            </div>
+          </details>
           <details className="report-filter">
             <summary aria-label="Buka filter laporan" title="Filter laporan">
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 7h16M7 12h10m-7 5h4"></path><circle cx="8" cy="7" r="2" fill="white"></circle><circle cx="15" cy="12" r="2" fill="white"></circle><circle cx="12" cy="17" r="2" fill="white"></circle></svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"></path></svg>
             </summary>
             <div className="report-filter-panel">
               <label className="field"><span>Laporan</span><select name="type" defaultValue={selectedType}><option value="">Semua laporan</option><option value="LOST">Kehilangan barang</option><option value="FOUND">Menemukan barang</option></select></label>
@@ -71,10 +86,14 @@ export default async function ReportsPage({
 
         <Alerts success={params.success} error={params.error} />
 
+        <section className="stats-strip report-stats" aria-label="Ringkasan laporan">
+          <div><strong>{stats.lostCount}</strong><span>laporan kehilangan</span></div>
+          <div><strong>{stats.foundCount}</strong><span>barang ditemukan</span></div>
+          <div><strong>{stats.claimedCount}</strong><span>barang diklaim</span></div>
+        </section>
+
         <div className="results-heading">
-          <span>
-            <strong>{reports.length}</strong> laporan ditemukan
-          </span>
+          <span><strong>{reports.length}</strong> {hasCriteria ? "hasil pencarian" : "semua laporan"}</span>
           <Link className="button button-outline" href="/reports/new">
             ＋ Buat laporan
           </Link>
@@ -91,14 +110,19 @@ export default async function ReportsPage({
               />
             ))}
           </div>
-        ) : (
+        ) : hasCriteria ? (
           <div className="empty-state">
             <span className="empty-icon">⌕</span>
             <h3>Belum ada yang cocok</h3>
             <p>Coba kata kunci lain atau bagikan laporan baru.</p>
-            <Link className="button button-primary" href="/reports/new">
-              Buat laporan
-            </Link>
+          </div>
+        ) : (
+          <div className="empty-state">
+            <span className="empty-icon empty-file-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 6h14l8 8v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"></path><path d="M28 6v9h9M17 22h12M17 27h7M8 41 40 7"></path></svg>
+            </span>
+            <h3>Belum ada laporan</h3>
+            <p>Jadi orang pertama yang menambahkan laporan.</p>
           </div>
         )}
       </main>

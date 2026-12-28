@@ -154,7 +154,8 @@ export async function searchReports(
   type?: ReportType | "",
   category?: ItemCategory | "",
   locationId?: number,
-  date?: string
+  date?: string,
+  sort?: "latest" | "oldest"
 ): Promise<ReportSummary[]> {
   const q = searchQuery?.trim() || "";
   const conditions: string[] = [];
@@ -185,11 +186,30 @@ export async function searchReports(
   }
 
   const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
+  const order = sort === "oldest" ? "ASC" : "DESC";
   const res = await query<ReportRow>(
-    `${REPORT_SELECT} ${where} ORDER BY r.created_at DESC`,
+    `${REPORT_SELECT} ${where} ORDER BY r.created_at ${order}`,
     params
   );
   return res.rows.map(mapReport);
+}
+
+export async function getExploreStats(): Promise<{
+  lostCount: number;
+  foundCount: number;
+  claimedCount: number;
+}> {
+  const res = await query<{ lost: string; found: string; claimed: string }>(
+    `SELECT COUNT(*) FILTER (WHERE type = 'LOST')::text AS lost,
+            COUNT(*) FILTER (WHERE type = 'FOUND')::text AS found,
+            COUNT(*) FILTER (WHERE status = 'CLAIMED')::text AS claimed
+     FROM item_reports`
+  );
+  return {
+    lostCount: Number(res.rows[0]?.lost ?? 0),
+    foundCount: Number(res.rows[0]?.found ?? 0),
+    claimedCount: Number(res.rows[0]?.claimed ?? 0),
+  };
 }
 
 export async function getMyReports(userId: number): Promise<ReportSummary[]> {
