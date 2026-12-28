@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { logoutAction } from "@/app/actions";
+import { usePathname } from "next/navigation";
 
 export interface NavbarUser {
   id: number;
@@ -17,233 +16,93 @@ interface NavbarProps {
   variant?: "site" | "auth";
 }
 
+function NavigationIcon({ name }: { name: "home" | "reports" | "claims" | "profile" | "notification" }) {
+  const shared = {
+    width: 22,
+    height: 22,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.7,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+  };
+
+  if (name === "home") {
+    return <svg {...shared}><path d="m3 10 9-7 9 7" /><path d="M5 9v12h14V9M9 21v-7h6v7" /></svg>;
+  }
+  if (name === "reports") {
+    return <svg {...shared}><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></svg>;
+  }
+  if (name === "claims") {
+    return <svg {...shared}><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></svg>;
+  }
+  if (name === "profile") {
+    return <svg {...shared}><circle cx="12" cy="8" r="4" /><path d="M4.5 21a7.5 7.5 0 0 1 15 0" /></svg>;
+  }
+  return <svg {...shared}><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></svg>;
+}
+
 export function Navbar({ user, unreadCount, variant = "site" }: NavbarProps) {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    document.body.classList.toggle("nav-open", open);
-    return () => {
-      document.body.classList.remove("nav-open");
-    };
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-    const mq = window.matchMedia("(max-width: 680px)");
-    const onMediaChange = (e: MediaQueryListEvent) => {
-      if (!e.matches) setOpen(false);
-    };
-    document.addEventListener("keydown", onKeyDown);
-    mq.addEventListener?.("change", onMediaChange);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      mq.removeEventListener?.("change", onMediaChange);
-    };
-  }, [open]);
+  const pathname = usePathname();
 
   if (variant === "auth") {
     return (
       <header className="site-header auth-header">
         <div className="nav-brand-group">
           <Link className="nav-back" href="/" aria-label="Kembali ke halaman awal">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="19" y1="12" x2="5" y2="12" />
               <polyline points="12 19 5 12 12 5" />
             </svg>
           </Link>
           <Link className="brand" href="/" aria-label="FindIt beranda">
-            <span>
-              findit<span className="brand-dot">.</span>
-            </span>
+            <span>findit<span className="brand-dot">.</span></span>
           </Link>
         </div>
       </header>
     );
   }
 
-  const initial = user?.fullName?.trim()
-    ? user.fullName.trim().slice(0, 1).toUpperCase()
-    : "U";
-
   return (
-    <header className="site-header">
-      <div className="nav-brand-group">
-        <button
-          className="nav-toggle"
-          type="button"
-          aria-label="Buka menu navigasi"
-          aria-expanded={open}
-          aria-controls="mobile-sidebar"
-          onClick={() => setOpen((prev) => !prev)}
-        >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <line x1="4" y1="7" x2="20" y2="7" />
-            <line x1="4" y1="12" x2="20" y2="12" />
-            <line x1="4" y1="17" x2="20" y2="17" />
-          </svg>
-          {user && unreadCount > 0 ? (
-            <span className="nav-toggle-dot" aria-hidden="true" />
-          ) : null}
-        </button>
-        <Link className="brand" href="/" aria-label="FindIt beranda">
-          <span>
-            findit<span className="brand-dot">.</span>
-          </span>
-        </Link>
-      </div>
-
-      <div
-        className={`nav-backdrop${open ? " is-open" : ""}`}
-        hidden={!open}
-        onClick={() => setOpen(false)}
-      />
-
-      <nav
-        id="mobile-sidebar"
-        className={`main-nav${open ? " is-open" : ""}`}
-        aria-label="Navigasi utama"
-      >
-        <div className="sidebar-head">
-          <Link
-            className="brand"
-            href="/"
-            aria-label="FindIt beranda"
-            onClick={() => setOpen(false)}
-          >
-            <span>
-              findit<span className="brand-dot">.</span>
-            </span>
+    <>
+      <header className="site-header">
+        <div className="nav-brand-group">
+          <Link className="brand" href={user ? "/reports" : "/"} aria-label="FindIt beranda">
+            <span>findit<span className="brand-dot">.</span></span>
           </Link>
-          <button
-            className="sidebar-close"
-            type="button"
-            aria-label="Tutup menu navigasi"
-            onClick={() => setOpen(false)}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <line x1="6" y1="6" x2="18" y2="18" />
-              <line x1="18" y1="6" x2="6" y2="18" />
-            </svg>
-          </button>
         </div>
-
-        {user ? (
-          <div className="sidebar-user">
-            <span className="sidebar-avatar" aria-hidden="true">
-              {initial}
-            </span>
-            <div className="sidebar-user-info">
-              <strong>{user.fullName}</strong>
-              <small>{user.email}</small>
-            </div>
-          </div>
-        ) : null}
-
-        <Link href="/reports" onClick={() => setOpen(false)}>
-          Jelajahi
-        </Link>
-        {user ? (
-          <>
-            <Link href="/my-reports" onClick={() => setOpen(false)}>
-              Laporan saya
+        <div className="nav-actions">
+          {user ? (
+            <Link href="/notifications" className="top-notification-link" aria-label={`Notifikasi${unreadCount > 0 ? `, ${unreadCount} belum dibaca` : ""}`} title="Notifikasi">
+              <NavigationIcon name="notification" />
+              {unreadCount > 0 ? <span className="notification-badge">{unreadCount}</span> : null}
             </Link>
-            <Link href="/claims" onClick={() => setOpen(false)}>
-              Klaim
-            </Link>
-            <Link
-              href="/notifications"
-              className="notification-link"
-              aria-label="Notifikasi"
-              onClick={() => setOpen(false)}
-            >
-              Notifikasi
-              {unreadCount > 0 ? (
-                <span className="notification-badge">{unreadCount}</span>
-              ) : null}
-            </Link>
-            <Link href="/profile" onClick={() => setOpen(false)}>
-              Profil
-            </Link>
-          </>
-        ) : null}
-
-        <div className="sidebar-footer">
-          {!user ? (
-            <>
-              <Link
-                className="button button-primary button-full"
-                href="/login"
-                onClick={() => setOpen(false)}
-              >
-                Login
-              </Link>
-              <Link
-                className="button button-outline button-full"
-                href="/register"
-                onClick={() => setOpen(false)}
-              >
-                Daftar
-              </Link>
-            </>
           ) : (
-            <form action={logoutAction}>
-              <button className="button button-outline button-full" type="submit">
-                Keluar
-              </button>
-            </form>
+            <>
+              <Link className="nav-login" href="/reports">Jelajahi</Link>
+              <Link className="nav-login" href="/login">Login</Link>
+            </>
           )}
         </div>
-      </nav>
-
-      <div className="nav-actions">
-        {!user ? (
-          <Link className="nav-login" href="/login">
-            Login
+      </header>
+      {user ? (
+        <nav className="bottom-nav" aria-label="Navigasi utama">
+          <Link href="/reports" className={pathname === "/reports" ? "is-active" : ""} aria-current={pathname === "/reports" ? "page" : undefined}>
+            <NavigationIcon name="home" /><span>Home</span>
           </Link>
-        ) : (
-          <>
-            <span className="user-greeting">{user.fullName}</span>
-            <form action={logoutAction}>
-              <button className="nav-login button-link" type="submit">
-                Keluar
-              </button>
-            </form>
-          </>
-        )}
-      </div>
-    </header>
+          <Link href="/my-reports" className={pathname.startsWith("/my-reports") ? "is-active" : ""} aria-current={pathname.startsWith("/my-reports") ? "page" : undefined}>
+            <NavigationIcon name="reports" /><span>Laporan saya</span>
+          </Link>
+          <Link href="/claims" className={pathname.startsWith("/claims") ? "is-active" : ""} aria-current={pathname.startsWith("/claims") ? "page" : undefined}>
+            <NavigationIcon name="claims" /><span>Klaim</span>
+          </Link>
+          <Link href="/profile" className={pathname.startsWith("/profile") ? "is-active" : ""} aria-current={pathname.startsWith("/profile") ? "page" : undefined}>
+            <NavigationIcon name="profile" /><span>Profil</span>
+          </Link>
+        </nav>
+      ) : null}
+    </>
   );
 }

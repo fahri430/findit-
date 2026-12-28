@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { logoutAction } from "@/app/actions";
 import { ProfileForm } from "@/components/ProfileForm";
 import { SiteHeader } from "@/components/SiteHeader";
 import { requireUser } from "@/lib/auth";
@@ -55,6 +56,9 @@ export default async function ProfilePage() {
             initialNim={user.nim ?? ""}
             initialStudyProgram={user.studyProgram ?? ""}
           />
+          <form className="profile-logout-form" action={logoutAction}>
+            <button className="button button-outline" type="submit">Keluar dari akun</button>
+          </form>
         </section>
       </main>
     </>

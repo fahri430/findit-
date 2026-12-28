@@ -42,6 +42,16 @@ body.nav-open { overflow: hidden; }
 .nav-actions { gap: 18px; }
 .user-greeting { color: var(--muted); font-size: 12px; }
 .nav-actions form { margin: 0; }
+.top-notification-link { position: relative; display: grid; width: 40px; height: 40px; place-items: center; color: var(--primary); text-decoration: none; }
+.top-notification-link:hover { color: var(--primary-dark); }
+.top-notification-link .notification-badge { position: absolute; top: 0; right: 0; min-width: 17px; height: 17px; }
+.bottom-nav { position: fixed; right: 0; bottom: 0; left: 0; z-index: 80; display: flex; align-items: stretch; justify-content: center; gap: clamp(18px, 5vw, 76px); padding: 9px 20px calc(9px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid var(--line); box-shadow: 0 -8px 28px rgba(40,31,30,.07); backdrop-filter: blur(12px); }
+.bottom-nav a { display: flex; min-width: 82px; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 3px 8px; color: var(--muted); text-decoration: none; }
+.bottom-nav a span { font-size: 10px; font-weight: 600; }
+.bottom-nav a.is-active { color: var(--primary); }
+.bottom-nav a.is-active span { font-weight: 800; }
+body:has(.bottom-nav) { padding-bottom: 78px; }
+.profile-logout-form { display: flex; justify-content: flex-end; padding-top: 20px; margin-top: 18px; border-top: 1px solid var(--line); }
 .button-link { padding: 0; background: none; border: 0; cursor: pointer; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 700; text-decoration: none; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
 .button:hover { transform: translateY(-2px); }
@@ -275,36 +285,12 @@ body.nav-open { overflow: hidden; }
 }
 @media (max-width: 680px) {
     .site-header { z-index: 50; min-height: 65px; padding: 13px 19px; }
-    .nav-toggle { position: relative; display: inline-grid; width: 34px; height: 34px; padding: 0; place-items: center; color: var(--ink); background: transparent; border: 0; border-radius: 8px; cursor: pointer; transition: background .18s ease, color .18s ease; }
-    .nav-toggle:hover { background: var(--soft-primary); color: var(--primary); }
-    .nav-toggle-dot { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; background: var(--accent); border: 1.5px solid var(--white); border-radius: 50%; }
-    .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(40, 31, 30, .42); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .22s ease; }
-    .nav-backdrop[hidden] { display: none; }
-    .nav-backdrop.is-open { opacity: 1; pointer-events: auto; }
-    .main-nav { position: fixed; top: 0; left: 0; bottom: 0; z-index: 60; width: min(290px, 82vw); flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 6px; padding: 18px; background: var(--white); border-right: 1px solid var(--line); box-shadow: 12px 0 36px rgba(40, 31, 30, .16); transform: translateX(-100%); visibility: hidden; overflow-y: auto; transition: transform .25s ease, visibility .25s ease; }
-    .main-nav.is-open { transform: translateX(0); visibility: visible; }
-    .sidebar-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
-    .sidebar-head .brand { font-size: 24px; letter-spacing: -1px; }
-    .sidebar-close { display: inline-grid; width: 34px; height: 34px; place-items: center; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
-    .sidebar-close:hover { background: var(--soft-primary); }
-    .sidebar-user { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
-    .sidebar-avatar { display: grid; width: 34px; height: 34px; flex-shrink: 0; place-items: center; color: var(--primary); background: var(--soft-primary); border-radius: 50%; font-family: var(--font-manrope), 'Manrope', sans-serif; font-size: 13px; font-weight: 800; }
-    .sidebar-user-info { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
-    .sidebar-user-info strong { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sidebar-user-info small { color: var(--muted); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .main-nav > a { display: flex; align-items: center; gap: 8px; padding: 11px 12px; border-radius: 8px; font-size: 13px; color: var(--ink); }
-    .main-nav > a:hover, .main-nav > a:focus-visible { background: var(--soft-primary); color: var(--primary); }
-    .main-nav .notification-badge { margin-left: auto; }
-    .sidebar-footer { display: grid; gap: 8px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
-    .sidebar-footer form { margin: 0; }
-    .sidebar-footer .button { min-height: 40px; font-size: 12px; transition: none; }
-    .sidebar-footer .button:hover { transform: none; }
-    .sidebar-footer .button-primary:hover { background: var(--primary); color: var(--white); }
-    .sidebar-footer .button-outline:hover { background: var(--white); color: var(--ink); }
     .nav-actions { gap: 10px; }
-    .nav-actions .button { min-height: 34px; padding: 0 10px; }
-    .user-greeting { display: none; }
     .brand { font-size: 16px; }
+    .bottom-nav { justify-content: space-around; gap: 0; padding-right: 8px; padding-left: 8px; }
+    .bottom-nav a { min-width: 0; flex: 1; padding-right: 2px; padding-left: 2px; }
+    .bottom-nav a span { font-size: 9px; }
+    body:has(.bottom-nav) { padding-bottom: 72px; }
     .hero { grid-template-columns: 1fr; min-height: 770px; padding: 36px 23px 0; }
     .hero h1 { font-size: clamp(42px, 12vw, 58px); letter-spacing: -2.7px; }
     .hero-description { max-width: 430px; font-size: 13px; }

@@ -49,7 +49,7 @@ export async function loginAction(
   }
 
   await createSession(user.id);
-  redirect("/");
+  redirect("/reports");
 }
 
 export async function registerAction(
