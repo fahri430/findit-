@@ -1,85 +1,52 @@
-# FindIt Campus
+# FindIt Campus (Next.js)
 
-Aplikasi lost and found kampus berbasis Java 25, Spring Boot, Maven, Thymeleaf, dan PostgreSQL. Mahasiswa dapat mencari dan melaporkan barang hilang/temuan, mengajukan klaim barang temuan, serta menyetujui atau menolak klaim sebagai pemilik laporan.
+Aplikasi lost and found kampus berbasis **Next.js (App Router, TypeScript)**, **PostgreSQL (Supabase)**, dan **Supabase Storage**, siap di-deploy ke **Vercel**.
 
 ## Fitur
 
-- Beranda dan papan laporan dengan pencarian berdasarkan nama barang, deskripsi, atau lokasi; dapat difilter berdasarkan barang hilang/temuan.
-- Registrasi, login, dan logout dengan kata sandi yang di-hash BCrypt.
-- Pembuatan, pengeditan, dan penghapusan laporan barang hilang/temuan oleh pelapor atau admin, dengan gambar barang opsional.
-- Pengajuan klaim beserta bukti kepemilikan; pemilik laporan mengelola klaim dan menandai barang telah dikembalikan.
-- Komentar teks dan gambar pada laporan, serta pemberitahuan jika ada temuan yang mungkin cocok dengan barang hilang.
-- Profil pengguna dengan nama, NIM, dan program studi yang ditampilkan pada laporan.
-- Dashboard admin responsif dengan pengelolaan pengguna/laporan dan grafik harian, bulanan, serta tahunan.
-- Dashboard laporan dan klaim milik pengguna, UI responsif, serta validasi form dan pembatasan akses di backend.
+- Beranda dan papan laporan dengan pencarian berdasarkan nama barang, deskripsi, atau lokasi; filter barang hilang/temuan.
+- Registrasi, login, dan logout dengan password hash BCrypt (`bcryptjs`) serta cookie sesi JWT (`jose`).
+- Pembuatan, pengeditan, dan penghapusan laporan barang hilang/temuan dengan upload gambar ke **Supabase Storage** (JPG, PNG, GIF maks. 5 MB).
+- Pengajuan klaim beserta bukti kepemilikan; pemilik laporan menyetujui/menolak klaim dan menandai barang telah dikembalikan.
+- Komentar teks dan gambar pada laporan, serta notifikasi otomatis jika ada temuan baru yang mungkin cocok dengan barang hilang.
+- Profil pengguna dengan nama, NIM, dan pilihan dropdown 17 Program Studi.
+- Dashboard admin (`/admin`) dengan ringkasan statistik, grafik laporan harian/bulanan/tahunan, moderasi laporan, dan pengelolaan pengguna/role.
 
-## Prasyarat
+## Menjalankan di Lokal
 
-- JDK 25
-- Maven 3.9+
-- PostgreSQL 15+
-
-## Menyiapkan PostgreSQL
-
-Buat database:
-
-```sql
-CREATE DATABASE findit;
-```
-
-Default koneksi menggunakan `jdbc:postgresql://localhost:5432/findit`, username `postgres`, dan password `postgres`. Sesuaikan koneksi lewat environment variable; jangan simpan kredensial asli di source control.
+1. Salin `.env.example` menjadi `.env.local` dan isi variabel lingkungan:
+   - `DATABASE_URL` — connection string PostgreSQL (disarankan **Session Pooler** Supabase untuk Vercel)
+   - `AUTH_SECRET` — string acak minimal 32 karakter untuk menandatangani cookie sesi
+   - `SUPABASE_URL` — URL project Supabase Anda
+   - `SUPABASE_SERVICE_ROLE_KEY` — *service_role* key Supabase (untuk upload/hapus gambar di Supabase Storage)
+   - `SUPABASE_STORAGE_BUCKET` — nama bucket storage (default: `findit-uploads`, dibuat otomatis saat upload pertama)
+2. Pasang dependensi dan jalankan server pengembangan:
 
 ```powershell
-$env:DB_URL="jdbc:postgresql://localhost:5432/findit"
-$env:DB_USERNAME="postgres"
-$env:DB_PASSWORD="password-postgresql-anda"
+npm install
+npm run dev
 ```
 
-Skema dikelola Hibernate (`spring.jpa.hibernate.ddl-auto=update`). Beberapa lokasi kampus contoh akan dibuat otomatis saat aplikasi pertama kali dijalankan.
-Untuk menyiapkan skema secara manual lewat pgAdmin, buka dan jalankan [`database/findit.sql`](./database/findit.sql) pada database `findit`.
-Gambar komentar disimpan di folder `uploads` pada direktori kerja aplikasi; ubah lokasinya dengan environment variable `APP_UPLOAD_DIR`.
-
-## Menjalankan aplikasi
-
-```powershell
-mvn spring-boot:run
-```
-
-Buka [http://localhost:8080](http://localhost:8080), lalu buat akun dari menu **Buat akun**.
+Buka [http://localhost:3000](http://localhost:3000). Skema tabel dan 9 lokasi kampus contoh otomatis disiapkan saat pertama kali aplikasi mengakses database (atau dapat dijalankan manual lewat [`database/findit.sql`](./database/findit.sql)).
 
 ### Mengaktifkan admin pertama
 
-Daftarkan akun admin lewat aplikasi, lalu ubah rolenya secara langsung di PostgreSQL menggunakan pgAdmin atau `psql`:
+Daftarkan akun lewat `/register`, lalu jalankan SQL berikut di **Supabase SQL Editor**:
 
 ```sql
 UPDATE app_users SET role = 'ADMIN' WHERE email = 'admin@kampus.ac.id';
 ```
 
-Keluar lalu masuk kembali dengan akun tersebut, kemudian buka menu **Admin** atau [http://localhost:8080/admin](http://localhost:8080/admin). Hanya akun `ADMIN` yang dapat membuka panel. Mengubah role akan mengakhiri sesi pengguna terkait agar perubahan akses langsung berlaku. Setidaknya satu admin harus dipertahankan.
-Pengguna dapat melengkapi NIM dan program studi melalui menu **Profil**. Admin dapat mengelola akun dan laporan di dashboard.
-Navigasi tidak menampilkan tautan admin; buka `/admin` secara langsung. Jika tepat satu akun ber-role `ADMIN`, akun itu juga dapat masuk dengan username alias `admin` tanpa mengubah email akun. Jangan gunakan kredensial pengembangan di deployment publik; ganti password sebelum aplikasi dipublikasikan.
+Jika hanya ada tepat satu akun ber-role `ADMIN`, akun tersebut dapat masuk lewat `/login` menggunakan email atau username alias `admin`.
 
-### Klaim dan notifikasi kecocokan
+## Deploy ke Vercel
 
-Pada laporan barang temuan, pengguna lain dapat mengirim klaim beserta bukti ciri khusus. Pemilik laporan meninjau klaim dari halaman detail atau menu **Klaim**, menyetujui atau menolak, lalu menandai barang sudah dikembalikan setelah klaim disetujui. FindIt juga membandingkan kategori dan kata kunci judul pada laporan temuan baru dengan laporan kehilangan yang masih terbuka; pemilik laporan kehilangan yang berpotensi cocok mendapat notifikasi. Pencocokan ini hanya saran, bukan verifikasi otomatis.
-
-## Build dan test
-
-```powershell
-mvn test
-mvn package
-```
-
-## Struktur kode
-
-```text
-src/main/java/com/findit/campus/
-├── config/       # Security, seed lokasi, dan data view bersama
-├── controller/   # Halaman dan alur web
-├── dto/          # Form input dan validasi
-├── entity/       # User, lokasi, laporan, dan klaim
-├── repository/   # Spring Data JPA
-└── service/      # Aturan bisnis
-```
-
-Template Thymeleaf berada di `src/main/resources/templates`; stylesheet utama di `src/main/resources/static/css/main.css`.
+1. Push kode ke GitHub (`git push`).
+2. Di **Vercel**, pilih **Add New… → Project** dan import repository GitHub ini (Framework preset otomatis terdeteksi sebagai **Next.js**).
+3. Pada **Environment Variables**, masukkan:
+   - `DATABASE_URL` *(gunakan URI **Session Pooler** IPv4 dari Supabase, bukan Direct Connection)*
+   - `AUTH_SECRET`
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
+   - `SUPABASE_STORAGE_BUCKET` = `findit-uploads`
+4. Klik **Deploy**.
