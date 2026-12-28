@@ -125,10 +125,17 @@ body.nav-open { overflow: hidden; }
 .page-intro h1 { font-size: clamp(36px, 4vw, 52px); }
 .page-intro > p:last-child { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
 .search-panel { display: flex; gap: 10px; margin: 28px 0; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 9px; }
-.search-field { display: flex; flex: 1; align-items: center; gap: 10px; padding: 0 12px; color: var(--muted); }
-.search-field > span { font-size: 25px; }
-.search-field input, .select-field select { width: 100%; min-height: 43px; color: var(--ink); background: transparent; border: 0; outline: 0; font-size: 12px; }
+.search-field { display: flex; min-width: 0; flex: 1; align-items: center; gap: 10px; padding: 0 12px; color: var(--muted); }
+.search-field input { width: 100%; min-height: 43px; color: var(--ink); background: transparent; border: 0; outline: 0; font-size: 12px; }
 .select-field { display: flex; min-width: 180px; align-items: center; padding: 0 12px; border-left: 1px solid var(--line); }
+.report-filter { position: relative; display: flex; flex: 0 0 auto; align-items: center; }
+.report-filter > summary { display: grid; width: 44px; height: 44px; place-items: center; color: var(--primary); background: var(--soft-primary); border: 0; border-radius: 7px; cursor: pointer; list-style: none; }
+.report-filter > summary::-webkit-details-marker { display: none; }
+.report-filter > summary:hover, .report-filter[open] > summary { color: var(--white); background: var(--primary); }
+.report-filter-panel { position: absolute; top: calc(100% + 12px); right: 0; z-index: 5; display: grid; width: min(330px, calc(100vw - 38px)); gap: 14px; padding: 18px; background: var(--white); border: 1px solid var(--line); border-radius: 9px; box-shadow: var(--shadow); }
+.report-filter-panel .field { gap: 6px; }
+.report-filter-panel .field select, .report-filter-panel .field input { min-height: 40px; padding: 9px 10px; font-size: 11px; }
+.report-filter-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 3px; }
 .results-heading { display: flex; align-items: center; justify-content: space-between; margin: 30px 0 18px; color: var(--muted); font-size: 11px; }
 .results-heading strong { color: var(--ink); }
 .alerts { margin: 14px 0; }
@@ -306,10 +313,10 @@ body.nav-open { overflow: hidden; }
     .help-banner { align-items: flex-start; flex-direction: column; margin: 0 19px 45px; padding: 24px; }
     .help-banner h2 { font-size: 20px; }
     .site-footer { align-items: flex-start; flex-direction: column; gap: 10px; padding: 18px 20px; }
-    .search-panel { flex-wrap: wrap; }
-    .search-field { flex-basis: 100%; border-bottom: 1px solid var(--line); }
-    .select-field { flex: 1; min-width: 0; border: 0; }
-    .search-panel > .button { min-height: 42px; }
+    .search-panel { flex-wrap: nowrap; gap: 4px; margin: 20px 0; padding: 7px; }
+    .search-field { flex-basis: auto; gap: 7px; padding: 0 7px; }
+    .search-field input { min-width: 0; min-height: 42px; font-size: 11px; }
+    .report-filter > summary { width: 40px; height: 40px; }
     .results-heading { gap: 10px; }
     .results-heading .button { padding: 0 11px; font-size: 10px; }
     .form-layout, .auth-layout { grid-template-columns: 1fr; gap: 25px; padding: 44px 18px; }

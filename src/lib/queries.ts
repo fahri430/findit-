@@ -151,7 +151,10 @@ export async function getLocations(): Promise<LocationItem[]> {
 
 export async function searchReports(
   searchQuery?: string,
-  type?: ReportType | ""
+  type?: ReportType | "",
+  category?: ItemCategory | "",
+  locationId?: number,
+  date?: string
 ): Promise<ReportSummary[]> {
   const q = searchQuery?.trim() || "";
   const conditions: string[] = [];
@@ -160,6 +163,18 @@ export async function searchReports(
   if (type === "LOST" || type === "FOUND") {
     params.push(type);
     conditions.push(`r.type = $${params.length}`);
+  }
+  if (category) {
+    params.push(category);
+    conditions.push(`r.category = $${params.length}`);
+  }
+  if (locationId && Number.isInteger(locationId) && locationId > 0) {
+    params.push(locationId);
+    conditions.push(`r.location_id = $${params.length}`);
+  }
+  if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    params.push(date);
+    conditions.push(`r.occurred_at::date = $${params.length}::date`);
   }
   if (q) {
     params.push(`%${q.toLowerCase()}%`);
