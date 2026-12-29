@@ -88,16 +88,16 @@ export function Navbar({ user, unreadCount, variant = "site" }: NavbarProps) {
       </header>
       {user ? (
         <nav className="bottom-nav" aria-label="Navigasi utama">
-          <Link href="/reports" className={pathname === "/reports" ? "is-active" : ""} aria-current={pathname === "/reports" ? "page" : undefined}>
+          <Link href="/reports" prefetch className={pathname === "/reports" ? "is-active" : ""} aria-current={pathname === "/reports" ? "page" : undefined}>
             <NavigationIcon name="home" /><span>Home</span>
           </Link>
-          <Link href="/my-reports" className={pathname.startsWith("/my-reports") ? "is-active" : ""} aria-current={pathname.startsWith("/my-reports") ? "page" : undefined}>
+          <Link href="/my-reports" prefetch className={pathname.startsWith("/my-reports") ? "is-active" : ""} aria-current={pathname.startsWith("/my-reports") ? "page" : undefined}>
             <NavigationIcon name="reports" /><span>Laporan saya</span>
           </Link>
-          <Link href="/claims" className={pathname.startsWith("/claims") ? "is-active" : ""} aria-current={pathname.startsWith("/claims") ? "page" : undefined}>
+          <Link href="/claims" prefetch className={pathname.startsWith("/claims") ? "is-active" : ""} aria-current={pathname.startsWith("/claims") ? "page" : undefined}>
             <NavigationIcon name="claims" /><span>Klaim</span>
           </Link>
-          <Link href="/profile" className={pathname.startsWith("/profile") ? "is-active" : ""} aria-current={pathname.startsWith("/profile") ? "page" : undefined}>
+          <Link href="/profile" prefetch className={pathname.startsWith("/profile") ? "is-active" : ""} aria-current={pathname.startsWith("/profile") ? "page" : undefined}>
             <NavigationIcon name="profile" /><span>Profil</span>
           </Link>
         </nav>

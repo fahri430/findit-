@@ -127,6 +127,11 @@ ON CONFLICT (name) DO NOTHING;
 `;
 
 export async function ensureSchema(): Promise<void> {
+  // Production schema is provisioned once through database/findit.sql.
+  // Avoid running DDL on every cold serverless instance.
+  if (process.env.NODE_ENV === "production" && process.env.DB_AUTO_INIT_SCHEMA !== "true") {
+    return;
+  }
   if (!globalThis.__finditSchemaPromise) {
     globalThis.__finditSchemaPromise = getPool()
       .query(SCHEMA_SQL)

@@ -5,6 +5,7 @@ import {
   ReportType,
   UserRole,
 } from "./constants";
+import { unstable_cache } from "next/cache";
 import { query, withTransaction } from "./db";
 import { deleteImage } from "./storage";
 
@@ -145,11 +146,15 @@ export async function getHomeStats(): Promise<{
   };
 }
 
-export async function getLocations(): Promise<LocationItem[]> {
+const getCachedLocations = unstable_cache(async (): Promise<LocationItem[]> => {
   const res = await query<{ id: string | number; name: string }>(
     `SELECT id, name FROM campus_locations ORDER BY name ASC`
   );
   return res.rows.map((r) => ({ id: Number(r.id), name: r.name }));
+}, ["campus-locations"], { revalidate: 3600 });
+
+export async function getLocations(): Promise<LocationItem[]> {
+  return getCachedLocations();
 }
 
 export async function searchReports(
@@ -203,11 +208,11 @@ export async function searchReports(
   return res.rows.map(mapReport);
 }
 
-export async function getExploreStats(): Promise<{
+const getCachedExploreStats = unstable_cache(async (): Promise<{
   lostCount: number;
   foundCount: number;
   returnedCount: number;
-}> {
+}> => {
   const res = await query<{ lost: string; found: string; returned: string }>(
     `SELECT COUNT(*) FILTER (WHERE type = 'LOST')::text AS lost,
             COUNT(*) FILTER (WHERE type = 'FOUND')::text AS found,
@@ -219,6 +224,14 @@ export async function getExploreStats(): Promise<{
     foundCount: Number(res.rows[0]?.found ?? 0),
     returnedCount: Number(res.rows[0]?.returned ?? 0),
   };
+}, ["explore-stats"], { revalidate: 20 });
+
+export async function getExploreStats(): Promise<{
+  lostCount: number;
+  foundCount: number;
+  returnedCount: number;
+}> {
+  return getCachedExploreStats();
 }
 
 export async function getMyReports(userId: number): Promise<ReportSummary[]> {

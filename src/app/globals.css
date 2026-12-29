@@ -51,6 +51,18 @@ body.nav-open { overflow: hidden; }
 .bottom-nav a.is-active { color: var(--primary); }
 .bottom-nav a.is-active span { font-weight: 800; }
 body:has(.bottom-nav) { padding-bottom: 78px; }
+.route-loading { padding-top: 30px; }
+.loading-skeleton { display: block; overflow: hidden; position: relative; background: #edf0f8; border-radius: 7px; }
+.loading-skeleton::after { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); content: ""; transform: translateX(-100%); animation: loading-shimmer 1.25s infinite; }
+.loading-title { width: min(270px, 60%); height: 28px; margin-bottom: 20px; }
+.loading-toolbar { width: 100%; height: 56px; margin-bottom: 24px; }
+.loading-summary { width: 100%; height: 68px; margin-bottom: 25px; }
+.loading-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+.loading-card { display: grid; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.loading-image { width: 100%; height: 150px; }
+.loading-card-line { width: 75%; height: 15px; }
+.loading-card-line-short { width: 48%; }
+@keyframes loading-shimmer { to { transform: translateX(100%); } }
 .profile-logout-form { display: flex; justify-content: flex-end; padding-top: 20px; margin-top: 18px; border-top: 1px solid var(--line); }
 .button-link { padding: 0; background: none; border: 0; cursor: pointer; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 700; text-decoration: none; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
@@ -333,6 +345,8 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
     .report-grid { grid-template-columns: 1fr; gap: 13px; }
     .home-report-slide { gap: 10px; }
     .home-report-card .report-illustration { height: 105px; min-height: 105px; }
+    .loading-card-grid { gap: 10px; }
+    .loading-image { height: 105px; }
     .home-report-card-body { gap: 10px; padding: 11px 10px 12px; }
     .home-report-title-row { grid-template-columns: 34px minmax(0,1fr); gap: 7px; }
     .home-category-icon { width: 34px; height: 34px; border-radius: 8px; }

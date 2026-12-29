@@ -27,7 +27,7 @@ npm install
 npm run dev
 ```
 
-Buka [http://localhost:3000](http://localhost:3000). Skema tabel dan 9 lokasi kampus contoh otomatis disiapkan saat pertama kali aplikasi mengakses database (atau dapat dijalankan manual lewat [`database/findit.sql`](./database/findit.sql)).
+Buka [http://localhost:3000](http://localhost:3000). Di lokal, skema tabel dan 9 lokasi kampus contoh disiapkan otomatis saat pertama kali aplikasi mengakses database. Untuk production di Vercel, jalankan [`database/findit.sql`](./database/findit.sql) sekali lewat Supabase SQL Editor; aplikasi melewati inisialisasi DDL pada cold start production agar perpindahan halaman lebih ringan. Jika perlu menyalakan inisialisasi otomatis sementara, atur `DB_AUTO_INIT_SCHEMA=true` di environment deployment.
 
 ### Mengaktifkan admin pertama
 
