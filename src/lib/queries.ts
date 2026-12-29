@@ -134,7 +134,7 @@ export async function getHomeStats(): Promise<{
               COUNT(*) FILTER (WHERE status = 'RETURNED')::text AS returned
        FROM item_reports`
     ),
-    query<ReportRow>(`${REPORT_SELECT} ORDER BY r.created_at DESC LIMIT 6`),
+    query<ReportRow>(`${REPORT_SELECT} ORDER BY r.created_at DESC LIMIT 10`),
   ]);
 
   return {

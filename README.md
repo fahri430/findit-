@@ -15,7 +15,7 @@ Aplikasi lost and found kampus berbasis **Next.js (App Router, TypeScript)**, **
 ## Menjalankan di Lokal
 
 1. Salin `.env.example` menjadi `.env.local` dan isi variabel lingkungan:
-   - `DATABASE_URL` — connection string PostgreSQL (disarankan **Session Pooler** Supabase untuk Vercel)
+   - `DATABASE_URL` — connection string PostgreSQL. Untuk Vercel, gunakan **Transaction Pooler** Supabase (port `6543`) agar koneksi serverless tidak memenuhi batas Session Pooler.
    - `AUTH_SECRET` — string acak minimal 32 karakter untuk menandatangani cookie sesi
    - `SUPABASE_URL` — URL project Supabase Anda
    - `SUPABASE_SERVICE_ROLE_KEY` — *service_role* key Supabase (untuk upload/hapus gambar di Supabase Storage)
@@ -44,7 +44,7 @@ Jika hanya ada tepat satu akun ber-role `ADMIN`, akun tersebut dapat masuk lewat
 1. Push kode ke GitHub (`git push`).
 2. Di **Vercel**, pilih **Add New… → Project** dan import repository GitHub ini (Framework preset otomatis terdeteksi sebagai **Next.js**).
 3. Pada **Environment Variables**, masukkan:
-   - `DATABASE_URL` *(gunakan URI **Session Pooler** IPv4 dari Supabase, bukan Direct Connection)*
+   - `DATABASE_URL` *(salin URI **Transaction Pooler** dari Supabase → Connect; untuk Vercel gunakan port `6543` dan akhiran `?workaround=supabase-pooler.vercel`)*
    - `AUTH_SECRET`
    - `SUPABASE_URL`
    - `SUPABASE_SERVICE_ROLE_KEY`

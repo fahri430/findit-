@@ -29,7 +29,9 @@ function buildPool(): Pool {
 
   return new Pool({
     connectionString,
-    max: 5,
+    // Vercel instances are short-lived and can scale out; keep each instance
+    // to one client and let Supabase's transaction pooler multiplex requests.
+    max: 1,
     idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 10_000,
     ssl: isLocal ? false : { rejectUnauthorized: false },

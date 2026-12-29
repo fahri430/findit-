@@ -103,6 +103,8 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
 .section-heading .eyebrow { margin-bottom: 9px; }
 .section-heading h2, .claim-section h2 { margin: 0; font-size: 25px; letter-spacing: -.8px; }
 .report-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.home-report-carousel { display: flex; gap: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-color: #b8c4eb transparent; scrollbar-width: thin; }
+.home-report-slide { display: grid; min-width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; scroll-snap-align: start; }
 .report-card { overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 10px; transition: transform .2s ease, box-shadow .2s ease; }
 .report-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .report-illustration { position: relative; display: grid; min-height: 155px; place-items: center; overflow: hidden; }
@@ -119,6 +121,22 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
 .report-card h3 a:hover { color: var(--primary); }
 .report-location { margin: 0; color: var(--muted); font-size: 10px; }
 .report-snippet { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.home-report-card .report-illustration { height: 158px; min-height: 158px; }
+.home-report-placeholder-icon { color: rgba(38,60,146,.45); }
+.home-report-card-body { display: grid; gap: 14px; padding: 15px 16px 17px; }
+.home-report-title-row { display: grid; min-width: 0; grid-template-columns: 42px minmax(0,1fr) auto; align-items: center; gap: 10px; }
+.home-category-icon { display: grid; width: 42px; height: 42px; place-items: center; flex: 0 0 auto; color: var(--white); background: var(--primary); border-radius: 10px; }
+.home-report-title-row h3 { min-width: 0; margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -.4px; }
+.home-report-title-row h3 a { display: -webkit-box; overflow: hidden; text-decoration: none; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.home-report-title-row h3 a:hover { color: var(--primary); }
+.home-report-type { color: var(--primary); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.home-report-details { position: relative; display: grid; gap: 10px; }
+.home-report-details::before { position: absolute; top: 19px; bottom: 19px; left: 9px; border-left: 1px dashed #aab8e6; content: ""; }
+.home-report-detail { position: relative; display: grid; grid-template-columns: 19px minmax(0,1fr); align-items: start; gap: 10px; color: var(--primary); }
+.home-report-detail svg { z-index: 1; background: var(--white); }
+.home-report-detail p { display: -webkit-box; overflow: hidden; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.home-more-link { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.home-more-link small { color: var(--muted); font-size: 9px; font-weight: 500; }
 .help-banner { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1200px; margin: 0 auto 75px; padding: 32px 38px; background: var(--primary); border-radius: 10px; color: var(--white); }
 .help-banner .eyebrow { margin: 0 0 9px; color: #ffd1eb; }
 .help-banner h2 { max-width: 530px; margin: 0; font-size: 23px; letter-spacing: -.7px; }
@@ -310,6 +328,20 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
     .section-heading h2 { font-size: 20px; }
     .section-heading > .text-link { white-space: nowrap; }
     .report-grid { grid-template-columns: 1fr; gap: 13px; }
+    .home-report-slide { gap: 10px; }
+    .home-report-card .report-illustration { height: 105px; min-height: 105px; }
+    .home-report-card-body { gap: 10px; padding: 11px 10px 12px; }
+    .home-report-title-row { grid-template-columns: 34px minmax(0,1fr); gap: 7px; }
+    .home-category-icon { width: 34px; height: 34px; border-radius: 8px; }
+    .home-category-icon svg { width: 19px; height: 19px; }
+    .home-report-title-row h3 { font-size: 13px; }
+    .home-report-type { grid-column: 2; font-size: 10px; }
+    .home-report-details { gap: 7px; }
+    .home-report-detail { grid-template-columns: 16px minmax(0,1fr); gap: 7px; }
+    .home-report-detail svg { width: 16px; height: 16px; }
+    .home-report-detail p { font-size: 9px; }
+    .home-more-link { gap: 4px; }
+    .home-more-link small { display: none; }
     .report-illustration { min-height: 145px; }
     .help-banner { align-items: flex-start; flex-direction: column; margin: 0 19px 45px; padding: 24px; }
     .help-banner h2 { font-size: 20px; }

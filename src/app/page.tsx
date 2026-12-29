@@ -16,6 +16,9 @@ export default async function HomePage() {
     getHomeStats(),
     getLocations(),
   ]);
+  const reportSlides = Array.from({ length: Math.ceil(latestReports.length / 2) }, (_, index) =>
+    latestReports.slice(index * 2, index * 2 + 2)
+  );
 
   return (
     <>
@@ -92,14 +95,18 @@ export default async function HomePage() {
               <p className="eyebrow">DARI KOMUNITAS</p>
               <h2>Laporan terbaru.</h2>
             </div>
-            <Link className="text-link" href="/reports">
-              Lihat semua <span aria-hidden="true">→</span>
+            <Link className="text-link home-more-link" href="/reports" aria-label="Lihat laporan lainnya">
+              <span>Lihat lainnya</span><small>geser kiri</small><span aria-hidden="true">←</span>
             </Link>
           </div>
           {latestReports.length > 0 ? (
-            <div className="report-grid">
-              {latestReports.map((report) => (
-                <ReportCard key={report.id} report={report} />
+            <div className="home-report-carousel" aria-label="Laporan terbaru, geser ke kiri untuk melihat berikutnya" tabIndex={0}>
+              {reportSlides.map((slide, index) => (
+                <div className="home-report-slide" key={`slide-${index}`}>
+                  {slide.map((report) => (
+                    <ReportCard key={report.id} report={report} layout="home" />
+                  ))}
+                </div>
               ))}
             </div>
           ) : (
