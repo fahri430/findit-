@@ -13,6 +13,7 @@ function buildPool(): Pool {
 
   let connectionString = rawUrl;
   let isLocal = false;
+  let poolMax = 1;
 
   try {
     const parsed = new URL(rawUrl);
@@ -20,6 +21,8 @@ function buildPool(): Pool {
       parsed.hostname === "localhost" ||
       parsed.hostname === "127.0.0.1" ||
       parsed.hostname === "::1";
+    if (isLocal) poolMax = 5;
+    else if (parsed.port === "6543") poolMax = 3;
     parsed.searchParams.delete("sslmode");
     parsed.searchParams.delete("channel_binding");
     connectionString = parsed.toString();
@@ -29,9 +32,9 @@ function buildPool(): Pool {
 
   return new Pool({
     connectionString,
-    // Vercel instances are short-lived and can scale out; keep each instance
-    // to one client and let Supabase's transaction pooler multiplex requests.
-    max: 1,
+    // Keep the session-pooler footprint conservative; allow modest parallel
+    // queries when connected through Supabase's serverless transaction pooler.
+    max: poolMax,
     idleTimeoutMillis: 10_000,
     connectionTimeoutMillis: 10_000,
     ssl: isLocal ? false : { rejectUnauthorized: false },
