@@ -1,11 +1,14 @@
 import Link from "next/link";
+import { getCurrentUser } from "@/lib/auth";
 
 interface FooterProps {
   tagline: string;
   copyright?: string;
 }
 
-export function Footer({ tagline, copyright }: FooterProps) {
+export async function Footer({ tagline, copyright }: FooterProps) {
+  if (await getCurrentUser()) return null;
+
   return (
     <footer className="site-footer">
       <Link className="brand footer-brand" href="/">

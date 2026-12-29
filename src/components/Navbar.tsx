@@ -81,7 +81,6 @@ export function Navbar({ user, unreadCount, variant = "site" }: NavbarProps) {
             </Link>
           ) : (
             <>
-              <Link className="nav-login" href="/reports">Jelajahi</Link>
               <Link className="nav-login" href="/login">Login</Link>
             </>
           )}

@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { ReportCard } from "@/components/ReportCard";
+import { ReportSearchToolbar } from "@/components/ReportSearchToolbar";
 import { SiteHeader } from "@/components/SiteHeader";
-import { getHomeStats } from "@/lib/queries";
+import { getHomeStats, getLocations } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const { reportCount, foundCount, latestReports } = await getHomeStats();
+  const [{ lostCount, foundCount, returnedCount, latestReports }, locations] = await Promise.all([
+    getHomeStats(),
+    getLocations(),
+  ]);
 
   return (
     <>
@@ -15,9 +19,6 @@ export default async function HomePage() {
       <main>
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow">
-              <span className="status-dot" /> Komunitas kampus, saling bantu
-            </p>
             <h1>
               Barangmu punya
               <br />
@@ -34,10 +35,6 @@ export default async function HomePage() {
               <Link className="text-link" href="/reports/new">
                 Buat laporan <span aria-hidden="true">→</span>
               </Link>
-            </div>
-            <div className="hero-proof">
-              <span className="proof-avatar">F</span>
-              <span>Setiap barang punya cerita. Bantu temukan pemiliknya.</span>
             </div>
           </div>
           <div className="hero-visual" aria-hidden="true">
@@ -68,24 +65,28 @@ export default async function HomePage() {
 
         <section className="stats-strip" aria-label="Statistik FindIt">
           <div>
-            <strong>{reportCount}</strong>
-            <span>laporan komunitas</span>
+            <strong>{lostCount}</strong>
+            <span>laporan kehilangan</span>
           </div>
           <div>
             <strong>{foundCount}</strong>
             <span>barang ditemukan</span>
           </div>
           <div>
-            <strong>1</strong>
-            <span>kampus yang saling peduli</span>
+            <strong>{returnedCount}</strong>
+            <span>barang dikembalikan</span>
           </div>
+        </section>
+
+        <section className="home-search-section" aria-label="Cari dan filter laporan">
+          <ReportSearchToolbar locations={locations} />
         </section>
 
         <section className="section-block recent-section">
           <div className="section-heading">
             <div>
               <p className="eyebrow">DARI KOMUNITAS</p>
-              <h2>Barangkali ini yang kamu cari.</h2>
+              <h2>Laporan terbaru.</h2>
             </div>
             <Link className="text-link" href="/reports">
               Lihat semua <span aria-hidden="true">→</span>
@@ -99,9 +100,11 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="empty-state">
-              <span className="empty-icon">✳</span>
+              <span className="empty-icon empty-file-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M14 6h14l8 8v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" /><path d="M28 6v9h9M17 22h12M17 27h7M8 41 40 7" /></svg>
+              </span>
               <h3>Belum ada laporan</h3>
-              <p>Jadi yang pertama membantu komunitas menemukan barang.</p>
+              <p>Jadi orang pertama yang menambahkan laporan.</p>
               <Link className="button button-primary" href="/reports/new">
                 Buat laporan
               </Link>
@@ -109,15 +112,6 @@ export default async function HomePage() {
           )}
         </section>
 
-        <section className="help-banner">
-          <div>
-            <p className="eyebrow">BERSAMA LEBIH MUDAH</p>
-            <h2>Menemukan kembali dimulai dari satu laporan.</h2>
-          </div>
-          <Link className="button button-light" href="/reports/new">
-            Bagikan laporan <span aria-hidden="true">↗</span>
-          </Link>
-        </section>
       </main>
       <Footer
         tagline="Komunitas kampus, saling bantu."

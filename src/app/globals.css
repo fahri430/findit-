@@ -134,11 +134,13 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
 .page-intro .eyebrow { margin-bottom: 12px; }
 .page-intro h1 { font-size: clamp(36px, 4vw, 52px); }
 .page-intro > p:last-child { margin: 12px 0 0; color: var(--muted); font-size: 13px; }
-.search-panel { display: flex; gap: 10px; margin: 28px 0; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 9px; }
+.home-search-section { max-width: 1200px; margin: auto; padding: 24px 36px 0; }
+.search-toolbar { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 28px; }
+.search-panel { display: flex; min-width: 0; min-height: 56px; flex: 1; align-items: center; gap: 10px; margin: 0; padding: 8px 14px; color: var(--muted); background: var(--white); border: 1px solid var(--primary); border-radius: 9px; }
+.search-panel > svg { flex: 0 0 auto; }
+.search-panel input { width: 100%; min-width: 0; min-height: 38px; color: var(--ink); background: transparent; border: 0; outline: 0; font-size: 12px; }
 .reports-page-shell { padding-top: 22px; }
-.reports-page-shell .search-panel { margin-top: 0; border-color: var(--primary); }
-.search-field { display: flex; min-width: 0; flex: 1; align-items: center; gap: 10px; padding: 0 12px; color: var(--muted); }
-.search-field input { width: 100%; min-height: 43px; color: var(--ink); background: transparent; border: 0; outline: 0; font-size: 12px; }
+.reports-page-shell .search-toolbar { margin-bottom: 28px; }
 .select-field { display: flex; min-width: 180px; align-items: center; padding: 0 12px; border-left: 1px solid var(--line); }
 .report-filter { position: relative; display: flex; flex: 0 0 auto; align-items: center; }
 .report-filter > summary { display: grid; width: 44px; height: 44px; place-items: center; color: var(--primary); background: var(--soft-primary); border: 0; border-radius: 7px; cursor: pointer; list-style: none; }
@@ -303,6 +305,7 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
     .stats-strip div { flex-direction: column; gap: 2px; text-align: center; }
     .stats-strip span { max-width: 95px; font-size: 9px; }
     .section-block, .page-shell { padding: 48px 19px 55px; }
+    .home-search-section { padding: 18px 19px 0; }
     .section-heading { align-items: flex-start; }
     .section-heading h2 { font-size: 20px; }
     .section-heading > .text-link { white-space: nowrap; }
@@ -312,9 +315,9 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
     .help-banner h2 { font-size: 20px; }
     .site-footer { align-items: flex-start; flex-direction: column; gap: 10px; padding: 18px 20px; }
     .reports-page-shell { padding-top: 16px; }
-    .search-panel { flex-wrap: nowrap; gap: 2px; margin: 16px 0; padding: 6px; }
-    .search-field { flex-basis: auto; gap: 7px; padding: 0 7px; }
-    .search-field input { min-width: 0; min-height: 42px; font-size: 11px; }
+    .search-toolbar { gap: 3px; margin-bottom: 16px; }
+    .search-panel { min-height: 48px; gap: 7px; padding: 5px 9px; }
+    .search-panel input { min-height: 36px; font-size: 11px; }
     .report-sort > summary, .report-filter > summary { width: 34px; height: 40px; }
     .report-sort-panel { right: -38px; }
     .report-filter-panel { right: -1px; }

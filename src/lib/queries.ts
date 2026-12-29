@@ -122,22 +122,25 @@ const REPORT_SELECT = `
 `;
 
 export async function getHomeStats(): Promise<{
-  reportCount: number;
+  lostCount: number;
   foundCount: number;
+  returnedCount: number;
   latestReports: ReportSummary[];
 }> {
   const [countsResult, latestResult] = await Promise.all([
-    query<{ total: string; found: string }>(
-      `SELECT COUNT(*)::text AS total,
-              COUNT(*) FILTER (WHERE type = 'FOUND')::text AS found
+    query<{ lost: string; found: string; returned: string }>(
+      `SELECT COUNT(*) FILTER (WHERE type = 'LOST')::text AS lost,
+              COUNT(*) FILTER (WHERE type = 'FOUND')::text AS found,
+              COUNT(*) FILTER (WHERE status = 'RETURNED')::text AS returned
        FROM item_reports`
     ),
     query<ReportRow>(`${REPORT_SELECT} ORDER BY r.created_at DESC LIMIT 6`),
   ]);
 
   return {
-    reportCount: Number(countsResult.rows[0]?.total ?? 0),
+    lostCount: Number(countsResult.rows[0]?.lost ?? 0),
     foundCount: Number(countsResult.rows[0]?.found ?? 0),
+    returnedCount: Number(countsResult.rows[0]?.returned ?? 0),
     latestReports: latestResult.rows.map(mapReport),
   };
 }
@@ -197,18 +200,18 @@ export async function searchReports(
 export async function getExploreStats(): Promise<{
   lostCount: number;
   foundCount: number;
-  claimedCount: number;
+  returnedCount: number;
 }> {
-  const res = await query<{ lost: string; found: string; claimed: string }>(
+  const res = await query<{ lost: string; found: string; returned: string }>(
     `SELECT COUNT(*) FILTER (WHERE type = 'LOST')::text AS lost,
             COUNT(*) FILTER (WHERE type = 'FOUND')::text AS found,
-            COUNT(*) FILTER (WHERE status = 'CLAIMED')::text AS claimed
+            COUNT(*) FILTER (WHERE status = 'RETURNED')::text AS returned
      FROM item_reports`
   );
   return {
     lostCount: Number(res.rows[0]?.lost ?? 0),
     foundCount: Number(res.rows[0]?.found ?? 0),
-    claimedCount: Number(res.rows[0]?.claimed ?? 0),
+    returnedCount: Number(res.rows[0]?.returned ?? 0),
   };
 }
 
