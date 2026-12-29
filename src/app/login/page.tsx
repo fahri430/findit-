@@ -3,6 +3,8 @@ import { Alerts } from "@/components/Alerts";
 import { LoginForm } from "@/components/AuthForms";
 import { Footer } from "@/components/Footer";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getCurrentUser } from "@/lib/auth";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Masuk — FindIt Campus",
@@ -13,6 +15,8 @@ export default async function LoginPage({
 }: {
   searchParams: Promise<{ registered?: string; logout?: string; error?: string }>;
 }) {
+  if (await getCurrentUser()) redirect("/reports");
+
   const params = await searchParams;
 
   return (
