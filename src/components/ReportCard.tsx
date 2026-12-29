@@ -3,9 +3,9 @@ import {
   abbreviate,
   categoryIcon,
   categoryLabel,
+  formatDateOnly,
   reportStatusLabel,
 } from "@/lib/constants";
-import { CategoryIcon } from "@/components/CategoryIcon";
 import { ReportSummary } from "@/lib/queries";
 
 interface ReportCardProps {
@@ -34,12 +34,11 @@ export function ReportCard({
               <rect x="7" y="9" width="34" height="30" rx="4" /><circle cx="18" cy="20" r="3" /><path d="m10 34 10-9 6 5 5-4 7 8" />
             </svg>
           )}
+          <span className="report-type home-report-type">{report.type === "FOUND" ? "Ditemukan" : "Kehilangan"}</span>
         </div>
         <div className="home-report-card-body">
           <div className="home-report-title-row">
-            <CategoryIcon category={report.category} />
             <h3><Link href={`/reports/${report.id}`}>{report.title}</Link></h3>
-            <span className="home-report-type">{report.type === "FOUND" ? "Ditemukan" : "Kehilangan"}</span>
           </div>
           <div className="home-report-details">
             <div className="home-report-detail">
@@ -49,6 +48,10 @@ export function ReportCard({
             <div className="home-report-detail">
               <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
               <p>{report.locationName}</p>
+            </div>
+            <div className="home-report-detail">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m3 0h2m-7 4h2m3 0h2" /></svg>
+              <p>{formatDateOnly(report.occurredAt)}</p>
             </div>
           </div>
         </div>

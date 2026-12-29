@@ -136,12 +136,11 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
 .home-report-card .report-illustration { height: 158px; min-height: 158px; }
 .home-report-placeholder-icon { color: rgba(38,60,146,.45); }
 .home-report-card-body { display: grid; gap: 14px; padding: 15px 16px 17px; }
-.home-report-title-row { display: grid; min-width: 0; grid-template-columns: 42px minmax(0,1fr) auto; align-items: center; gap: 10px; }
-.home-category-icon { display: grid; width: 42px; height: 42px; place-items: center; flex: 0 0 auto; color: var(--white); background: var(--primary); border-radius: 10px; }
+.home-report-title-row { display: grid; min-width: 0; grid-template-columns: minmax(0,1fr); align-items: center; }
 .home-report-title-row h3 { min-width: 0; margin: 0; font-size: 17px; line-height: 1.3; letter-spacing: -.4px; }
 .home-report-title-row h3 a { display: -webkit-box; overflow: hidden; text-decoration: none; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .home-report-title-row h3 a:hover { color: var(--primary); }
-.home-report-type { color: var(--primary); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.home-report-card .home-report-type { top: 12px; right: 12px; left: auto; color: var(--primary); }
 .home-report-details { position: relative; display: grid; gap: 10px; }
 .home-report-detail { position: relative; display: grid; grid-template-columns: 19px minmax(0,1fr); align-items: start; gap: 10px; color: var(--primary); }
 .home-report-detail svg { z-index: 1; background: var(--white); }
@@ -347,11 +346,8 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
     .loading-card-grid { gap: 10px; }
     .loading-image { height: 105px; }
     .home-report-card-body { gap: 10px; padding: 11px 10px 12px; }
-    .home-report-title-row { grid-template-columns: 34px minmax(0,1fr); gap: 7px; }
-    .home-category-icon { width: 34px; height: 34px; border-radius: 8px; }
-    .home-category-icon svg { width: 19px; height: 19px; }
     .home-report-title-row h3 { font-size: 13px; }
-    .home-report-type { grid-column: 2; font-size: 10px; }
+    .home-report-card .home-report-type { font-size: 9px; }
     .home-report-details { gap: 7px; }
     .home-report-detail { grid-template-columns: 16px minmax(0,1fr); gap: 7px; }
     .home-report-detail svg { width: 16px; height: 16px; }
