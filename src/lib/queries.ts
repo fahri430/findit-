@@ -158,7 +158,9 @@ export async function searchReports(
   category?: ItemCategory | "",
   locationId?: number,
   date?: string,
-  sort?: "latest" | "oldest"
+  sort?: "latest" | "oldest",
+  limit = 11,
+  offset = 0
 ): Promise<ReportSummary[]> {
   const q = searchQuery?.trim() || "";
   const conditions: string[] = [];
@@ -190,8 +192,12 @@ export async function searchReports(
 
   const where = conditions.length > 0 ? `WHERE ${conditions.join(" AND ")}` : "";
   const order = sort === "oldest" ? "ASC" : "DESC";
+  params.push(Math.max(1, Math.min(100, Math.trunc(limit))));
+  const limitParameter = `$${params.length}`;
+  params.push(Math.max(0, Math.trunc(offset)));
+  const offsetParameter = `$${params.length}`;
   const res = await query<ReportRow>(
-    `${REPORT_SELECT} ${where} ORDER BY r.created_at ${order}`,
+    `${REPORT_SELECT} ${where} ORDER BY r.created_at ${order} LIMIT ${limitParameter} OFFSET ${offsetParameter}`,
     params
   );
   return res.rows.map(mapReport);

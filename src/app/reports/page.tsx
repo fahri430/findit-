@@ -24,6 +24,7 @@ export default async function ReportsPage({
     location?: string;
     date?: string;
     sort?: string;
+    page?: string;
     success?: string;
     error?: string;
   }>;
@@ -38,12 +39,31 @@ export default async function ReportsPage({
   const locationId = /^\d+$/.test(params.location ?? "") ? Number(params.location) : undefined;
   const selectedDate = params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date) ? params.date : "";
   const selectedSort = params.sort === "oldest" ? "oldest" : "latest";
+  const pageNumber = /^\d+$/.test(params.page ?? "") ? Math.max(1, Number(params.page)) : 1;
+  const pageOffset = (pageNumber - 1) * 10;
   const hasCriteria = Boolean(queryText.trim() || selectedType || selectedCategory || locationId || selectedDate);
-  const [reports, locations, stats] = await Promise.all([
-    searchReports(queryText, selectedType, selectedCategory, locationId, selectedDate, selectedSort),
+  const [reportRows, locations, stats] = await Promise.all([
+    searchReports(queryText, selectedType, selectedCategory, locationId, selectedDate, selectedSort, 11, pageOffset),
     getLocations(),
     getExploreStats(),
   ]);
+  const hasMoreReports = reportRows.length > 10;
+  const reports = reportRows.slice(0, 10);
+  const reportSlides = Array.from({ length: Math.ceil(reports.length / 2) }, (_, index) =>
+    reports.slice(index * 2, index * 2 + 2)
+  );
+  const pageParams = new URLSearchParams();
+  if (queryText) pageParams.set("q", queryText);
+  if (selectedType) pageParams.set("type", selectedType);
+  if (selectedCategory) pageParams.set("category", selectedCategory);
+  if (locationId) pageParams.set("location", String(locationId));
+  if (selectedDate) pageParams.set("date", selectedDate);
+  if (selectedSort === "oldest") pageParams.set("sort", selectedSort);
+  const paginationHref = (page: number) => {
+    const nextParams = new URLSearchParams(pageParams);
+    nextParams.set("page", String(page));
+    return `/reports?${nextParams.toString()}`;
+  };
 
   return (
     <>
@@ -69,22 +89,29 @@ export default async function ReportsPage({
 
         <div className="results-heading">
           <span><strong>{reports.length}</strong> {hasCriteria ? "hasil pencarian" : "semua laporan"}</span>
-          <Link className="button button-outline" href="/reports/new">
-            ＋ Buat laporan
-          </Link>
+          <div className="report-page-links">
+            {pageNumber > 1 ? <Link className="text-link" href={paginationHref(pageNumber - 1)}>← Sebelumnya</Link> : null}
+            <Link className="button button-outline" href="/reports/new">＋ Buat laporan</Link>
+          </div>
         </div>
 
         {reports.length > 0 ? (
-          <div className="report-grid">
-            {reports.map((report) => (
-              <ReportCard
-                key={report.id}
-                report={report}
-                showSnippetAndAuthor
-                compactStatus
-              />
-            ))}
-          </div>
+          <>
+            <div className="home-report-carousel report-page-carousel" aria-label="Laporan, geser ke kiri untuk melihat berikutnya" tabIndex={0}>
+              {reportSlides.map((slide, index) => (
+                <div className="home-report-slide" key={`slide-${index}`}>
+                  {slide.map((report) => <ReportCard key={report.id} report={report} layout="home" />)}
+                </div>
+              ))}
+            </div>
+            {hasMoreReports ? (
+              <div className="report-more-row">
+                <Link className="text-link home-more-link" href={paginationHref(pageNumber + 1)}>
+                  <span>Lihat lainnya</span><small>geser kiri</small><span aria-hidden="true">←</span>
+                </Link>
+              </div>
+            ) : null}
+          </>
         ) : hasCriteria ? (
           <div className="empty-state">
             <span className="empty-icon">⌕</span>

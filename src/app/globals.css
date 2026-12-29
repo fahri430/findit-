@@ -137,6 +137,9 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
 .home-report-detail p { display: -webkit-box; overflow: hidden; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .home-more-link { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .home-more-link small { color: var(--muted); font-size: 9px; font-weight: 500; }
+.report-page-carousel { margin-top: 18px; }
+.report-more-row { display: flex; justify-content: flex-end; margin-top: 18px; }
+.report-page-links { display: flex; align-items: center; gap: 14px; }
 .help-banner { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1200px; margin: 0 auto 75px; padding: 32px 38px; background: var(--primary); border-radius: 10px; color: var(--white); }
 .help-banner .eyebrow { margin: 0 0 9px; color: #ffd1eb; }
 .help-banner h2 { max-width: 530px; margin: 0; font-size: 23px; letter-spacing: -.7px; }
