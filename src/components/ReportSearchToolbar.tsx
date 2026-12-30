@@ -12,7 +12,7 @@ interface ReportSearchToolbarProps {
   selectedCategory?: ItemCategory | "";
   locationId?: number;
   selectedDate?: string;
-  selectedSort?: "latest" | "oldest";
+  selectedSort?: "latest" | "oldest" | "";
   locations: LocationItem[];
 }
 
@@ -23,7 +23,7 @@ export function ReportSearchToolbar({
   selectedCategory = "",
   locationId,
   selectedDate = "",
-  selectedSort = "latest",
+  selectedSort = "",
   locations,
 }: ReportSearchToolbarProps) {
   return (

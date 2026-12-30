@@ -38,7 +38,7 @@ export default async function ReportsPage({
     : "";
   const locationId = /^\d+$/.test(params.location ?? "") ? Number(params.location) : undefined;
   const selectedDate = params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date) ? params.date : "";
-  const selectedSort = params.sort === "oldest" ? "oldest" : "latest";
+  const selectedSort = params.sort === "oldest" || params.sort === "latest" ? params.sort : "";
   const pageNumber = /^\d+$/.test(params.page ?? "") ? Math.max(1, Number(params.page)) : 1;
   const pageOffset = (pageNumber - 1) * 10;
   const hasCriteria = Boolean(queryText.trim() || selectedType || selectedCategory || locationId || selectedDate);
@@ -58,7 +58,7 @@ export default async function ReportsPage({
   if (selectedCategory) pageParams.set("category", selectedCategory);
   if (locationId) pageParams.set("location", String(locationId));
   if (selectedDate) pageParams.set("date", selectedDate);
-  if (selectedSort === "oldest") pageParams.set("sort", selectedSort);
+  if (selectedSort) pageParams.set("sort", selectedSort);
   const paginationHref = (page: number) => {
     const nextParams = new URLSearchParams(pageParams);
     nextParams.set("page", String(page));
