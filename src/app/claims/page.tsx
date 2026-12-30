@@ -29,17 +29,6 @@ export default async function ClaimsPage({
     <>
       <SiteHeader />
       <main className="page-shell">
-        <section className="page-intro">
-          <p className="eyebrow">PANTAU PERKEMBANGAN</p>
-          <h1>
-            Kabar <em>klaim.</em>
-          </h1>
-          <p>
-            Lihat klaim yang kamu kirim dan verifikasi permintaan untuk barang
-            temuanmu.
-          </p>
-        </section>
-
         <Alerts success={sp.success} error={sp.error} />
 
         <section className="claim-section">

@@ -63,7 +63,22 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
 .loading-card-line { width: 75%; height: 15px; }
 .loading-card-line-short { width: 48%; }
 @keyframes loading-shimmer { to { transform: translateX(100%); } }
-.profile-logout-form { display: flex; justify-content: flex-end; padding-top: 20px; margin-top: 18px; border-top: 1px solid var(--line); }
+.profile-page { max-width: 850px; min-height: 70vh; margin: auto; padding: 46px 36px 78px; }
+.profile-summary { display: flex; align-items: center; gap: 15px; padding-bottom: 28px; margin-bottom: 30px; border-bottom: 1px solid var(--line); }
+.profile-summary-avatar { display: grid; width: 50px; height: 50px; flex: 0 0 auto; place-items: center; color: var(--primary); background: var(--soft-primary); border-radius: 50%; font-family: var(--font-manrope), 'Manrope', sans-serif; font-size: 18px; font-weight: 800; }
+.profile-summary > div { display: grid; gap: 4px; }
+.profile-summary strong { font-size: 17px; }
+.profile-summary > div > span { color: var(--muted); font-size: 11px; }
+.profile-editor { max-width: 640px; }
+.profile-editor-heading { margin-bottom: 20px; }
+.profile-editor-heading h2 { margin: 0 0 5px; font-size: 19px; }
+.profile-editor-heading p { margin: 0; color: var(--muted); font-size: 11px; }
+.profile-page .stack-form { gap: 7px; }
+.profile-page .field { gap: 3px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.profile-page .field input, .profile-page .field select { padding: 8px 0; background: transparent; border: 0; border-radius: 0; box-shadow: none; font-size: 13px; }
+.profile-page .field input:focus, .profile-page .field select:focus { border: 0; border-bottom: 1px solid var(--primary); box-shadow: none; }
+.profile-page .form-actions { justify-content: flex-end; gap: 22px; margin-top: 15px; }
+.profile-logout-form { display: flex; justify-content: flex-end; padding-top: 18px; margin-top: 25px; border-top: 1px solid var(--line); }
 .button-link { padding: 0; background: none; border: 0; cursor: pointer; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 700; text-decoration: none; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
 .button:hover { transform: translateY(-2px); }
@@ -376,6 +391,10 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
     .form-aside h1, .auth-decoration h1 { font-size: 38px; }
     .aside-tip { margin-top: 18px; }
     .form-card, .auth-card { padding: 22px 18px; }
+    .profile-page { min-height: auto; padding: 30px 19px 70px; }
+    .profile-summary { padding-bottom: 20px; margin-bottom: 23px; }
+    .profile-summary-avatar { width: 44px; height: 44px; }
+    .profile-page .form-actions { align-items: center; flex-direction: row; }
     .form-row { grid-template-columns: 1fr; }
     .form-actions { align-items: stretch; flex-direction: column-reverse; gap: 13px; }
     .form-actions .text-link { justify-content: center; }

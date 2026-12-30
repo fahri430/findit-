@@ -28,14 +28,6 @@ export default async function MyReportsPage({
     <>
       <SiteHeader />
       <main className="page-shell">
-        <section className="page-intro">
-          <p className="eyebrow">RUANG PERSONAL</p>
-          <h1>
-            Laporan <em>saya.</em>
-          </h1>
-          <p>Semua barang yang kamu bantu catat, ada di sini.</p>
-        </section>
-
         <Alerts success={sp.success} error={sp.error} />
 
         <div className="results-heading">

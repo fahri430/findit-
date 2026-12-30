@@ -16,39 +16,21 @@ export default async function ProfilePage() {
   return (
     <>
       <SiteHeader />
-      <main className="form-layout">
-        <div className="form-aside">
-          <p className="eyebrow">AKUN FINDIT</p>
-          <h1>
-            Kenali dirimu di <em>komunitas.</em>
-          </h1>
-          <p>
-            Nama, NIM, dan program studi akan ditampilkan bersama laporanmu
-            agar warga kampus mudah mengenali pelapor.
-          </p>
-        </div>
-        <section className="form-card">
-          <div className="form-card-heading">
-            <span className="step-badge" aria-hidden="true">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M20 21a8 8 0 0 0-16 0" />
-                <circle cx="12" cy="8" r="4.5" />
-              </svg>
-            </span>
+      <main className="profile-page">
+        <header className="profile-summary">
+          <span className="profile-summary-avatar" aria-hidden="true">
+            {user.fullName.trim().slice(0, 1).toUpperCase() || "U"}
+          </span>
+          <div>
+            <strong>{user.fullName}</strong>
+            <span>{user.email}</span>
+          </div>
+        </header>
+        <section className="profile-editor">
+          <div className="profile-editor-heading">
             <div>
-              <h2>Edit profil</h2>
-              <p>
-                Email akun: <strong>{user.email}</strong>
-              </p>
+              <h2>Informasi profil</h2>
+              <p>Perbarui data yang tampil bersama laporanmu.</p>
             </div>
           </div>
           <ProfileForm
