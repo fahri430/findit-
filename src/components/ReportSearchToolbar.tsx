@@ -38,8 +38,48 @@ export function ReportSearchToolbar({
         </summary>
         <div className="report-sort-panel">
           <strong>Urutkan laporan</strong>
-          <label><input type="radio" name="sort" value="latest" defaultChecked={selectedSort === "latest"} onChange={(event) => event.currentTarget.form?.requestSubmit()} /> Terbaru</label>
-          <label><input type="radio" name="sort" value="oldest" defaultChecked={selectedSort === "oldest"} onChange={(event) => event.currentTarget.form?.requestSubmit()} /> Terlama</label>
+          <label>
+            <input
+              type="radio"
+              name="sort"
+              value="latest"
+              defaultChecked={selectedSort === "latest"}
+              onClick={(event) => {
+                const radio = event.currentTarget;
+                if (selectedSort === radio.value) {
+                  radio.checked = false;
+                  radio.form?.requestSubmit();
+                }
+              }}
+              onChange={(event) => {
+                if (selectedSort !== event.currentTarget.value) {
+                  event.currentTarget.form?.requestSubmit();
+                }
+              }}
+            />
+            Terbaru
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="sort"
+              value="oldest"
+              defaultChecked={selectedSort === "oldest"}
+              onClick={(event) => {
+                const radio = event.currentTarget;
+                if (selectedSort === radio.value) {
+                  radio.checked = false;
+                  radio.form?.requestSubmit();
+                }
+              }}
+              onChange={(event) => {
+                if (selectedSort !== event.currentTarget.value) {
+                  event.currentTarget.form?.requestSubmit();
+                }
+              }}
+            />
+            Terlama
+          </label>
         </div>
       </details>
       <details className="report-filter">
