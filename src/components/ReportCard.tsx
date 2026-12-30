@@ -42,10 +42,6 @@ export function ReportCard({
           </div>
           <div className="home-report-details">
             <div className="home-report-detail">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5m0-8h.01" /></svg>
-              <p>{abbreviate(report.description, 78)}</p>
-            </div>
-            <div className="home-report-detail">
               <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
               <p>{report.locationName}</p>
             </div>
@@ -90,7 +86,12 @@ export function ReportCard({
           <Link href={`/reports/${report.id}`}>{report.title}</Link>
         </h3>
         <p className="report-location">
-          <span aria-hidden="true">⌖</span> <span>{report.locationName}</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+          <span>{report.locationName}</span>
+        </p>
+        <p className="report-date">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m3 0h2m-7 4h2m3 0h2" /></svg>
+          <span>{formatDateOnly(report.occurredAt)}</span>
         </p>
         {showSnippetAndAuthor ? (
           <>

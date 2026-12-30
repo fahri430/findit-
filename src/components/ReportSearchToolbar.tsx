@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
-import { ITEM_CATEGORIES, ItemCategory, ReportType } from "@/lib/constants";
-import { LocationItem } from "@/lib/queries";
+import { ITEM_CATEGORIES } from "@/lib/constants";
+import type { ItemCategory, ReportType } from "@/lib/constants";
+import type { LocationItem } from "@/lib/queries";
 
 interface ReportSearchToolbarProps {
   action?: string;
@@ -35,9 +38,8 @@ export function ReportSearchToolbar({
         </summary>
         <div className="report-sort-panel">
           <strong>Urutkan laporan</strong>
-          <label><input type="radio" name="sort" value="latest" defaultChecked={selectedSort === "latest"} /> Terbaru</label>
-          <label><input type="radio" name="sort" value="oldest" defaultChecked={selectedSort === "oldest"} /> Terlama</label>
-          <button className="button button-primary button-small" type="submit">Terapkan</button>
+          <label><input type="radio" name="sort" value="latest" defaultChecked={selectedSort === "latest"} onChange={(event) => event.currentTarget.form?.requestSubmit()} /> Terbaru</label>
+          <label><input type="radio" name="sort" value="oldest" defaultChecked={selectedSort === "oldest"} onChange={(event) => event.currentTarget.form?.requestSubmit()} /> Terlama</label>
         </div>
       </details>
       <details className="report-filter">

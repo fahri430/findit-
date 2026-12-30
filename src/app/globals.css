@@ -131,7 +131,8 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
 .report-card h3 { margin: 11px 0 9px; font-size: 15px; letter-spacing: -.3px; }
 .report-card h3 a { text-decoration: none; }
 .report-card h3 a:hover { color: var(--primary); }
-.report-location { margin: 0; color: var(--muted); font-size: 10px; }
+.report-location, .report-date { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--muted); font-size: 10px; }
+.report-location svg, .report-date svg { flex: 0 0 auto; color: var(--primary); }
 .report-snippet { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .home-report-card .report-illustration { height: 158px; min-height: 158px; }
 .home-report-placeholder-icon { color: rgba(38,60,146,.45); }
@@ -430,7 +431,7 @@ body:has(.bottom-nav) { padding-bottom: 78px; }
 .users-table { min-width: 900px; }
 .comments-section { padding: 22px 0; border-top: 1px solid var(--line); }
 .comments-section .section-heading { align-items: center; margin-bottom: 14px; }
-.comments-section .section-heading h2 { margin: 0; font-size: 21px; }
+.comments-section .section-heading h2 { margin: 0 0 11px; font-size: 16px; }
 .comment-card { margin: 10px 0; padding: 15px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
 .comment-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 11px; }
 .comment-heading span { color: var(--muted); font-size: 9px; }
