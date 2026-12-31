@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { ReportCard } from "@/components/ReportCard";
-import { ReportSearchToolbar } from "@/components/ReportSearchToolbar";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getCurrentUser } from "@/lib/auth";
-import { getHomeStats, getLocations } from "@/lib/queries";
+import { getHomeStats } from "@/lib/queries";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -12,17 +11,14 @@ export const dynamic = "force-dynamic";
 export default async function HomePage() {
   if (await getCurrentUser()) redirect("/reports");
 
-  const [{ lostCount, foundCount, returnedCount, latestReports }, locations] = await Promise.all([
-    getHomeStats(),
-    getLocations(),
-  ]);
+  const { lostCount, foundCount, returnedCount, latestReports } = await getHomeStats();
   const reportSlides = Array.from({ length: Math.ceil(latestReports.length / 2) }, (_, index) =>
     latestReports.slice(index * 2, index * 2 + 2)
   );
 
   return (
     <>
-      <SiteHeader searchControls={<ReportSearchToolbar locations={locations} />} />
+      <SiteHeader />
       <main className="home-page-surface">
         <section className="hero">
           <div className="hero-copy">

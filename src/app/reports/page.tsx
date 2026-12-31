@@ -94,7 +94,7 @@ export default async function ReportsPage({
           <span><strong>{reports.length}</strong> {hasCriteria ? "hasil pencarian" : "semua laporan"}</span>
           <div className="report-page-links">
             {pageNumber > 1 ? <Link className="text-link" href={paginationHref(pageNumber - 1)}>← Sebelumnya</Link> : null}
-            <Link className="button button-outline" href="/reports/new">＋ Buat laporan</Link>
+            <Link className="button button-primary" href="/reports/new">＋ Buat laporan</Link>
           </div>
         </div>
 
