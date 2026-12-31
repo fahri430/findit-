@@ -81,7 +81,7 @@ export default async function ReportsPage({
           locations={locations}
         />
       } />
-      <main className="page-shell reports-page-shell">
+      <main className="page-shell reports-page-shell home-page-surface">
         <Alerts success={params.success} error={params.error} />
 
         <section className="stats-strip report-stats" aria-label="Ringkasan laporan">

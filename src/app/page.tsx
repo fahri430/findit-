@@ -23,7 +23,7 @@ export default async function HomePage() {
   return (
     <>
       <SiteHeader searchControls={<ReportSearchToolbar locations={locations} />} />
-      <main>
+      <main className="home-page-surface">
         <section className="hero">
           <div className="hero-copy">
             <h1>
