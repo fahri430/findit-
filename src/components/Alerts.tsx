@@ -16,7 +16,7 @@ export function Alerts({ success, error, registered, logout }: AlertsProps) {
   return (
     <div className="alerts">
       {successMessage ? (
-        <div className="alert alert-success" role="status">
+        <div className={`alert ${logout ? "alert-logout" : "alert-success"}`} role="status">
           {successMessage}
         </div>
       ) : null}

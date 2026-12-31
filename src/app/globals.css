@@ -229,6 +229,7 @@ body.search-open .bottom-nav { display: none; }
 .alerts { margin: 14px 0; }
 .alert { margin: 12px 0; padding: 12px 14px; border-radius: 6px; font-size: 12px; }
 .alert-success { color: var(--primary); background: var(--soft-primary); border: 1px solid #ced6f0; }
+.alert-logout { padding: 0; color: var(--ink); background: transparent; border: 0; opacity: .7; }
 .alert-error { color: #a8005f; background: var(--accent-soft); border: 1px solid #f7bfe0; }
 
 .form-layout, .auth-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(34px, 7vw, 90px); max-width: 1120px; min-height: 75vh; align-items: center; margin: auto; padding: 54px 36px 70px; }
