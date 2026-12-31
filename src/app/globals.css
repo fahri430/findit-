@@ -176,7 +176,7 @@ body.search-open .bottom-nav { display: none; }
 .home-report-details { position: relative; display: grid; gap: 10px; }
 .home-report-detail { position: relative; display: grid; grid-template-columns: 13px minmax(0,1fr); align-items: start; gap: 8px; color: var(--muted); }
 .home-report-detail svg { width: 13px; height: 13px; color: var(--muted); }
-.home-report-detail svg { z-index: 1; background: var(--white); }
+.home-report-detail svg { z-index: 1; background: transparent; }
 .home-report-detail p { display: -webkit-box; overflow: hidden; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .home-more-link { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .home-more-link small { color: var(--muted); font-size: 9px; font-weight: 500; }
