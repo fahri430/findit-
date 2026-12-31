@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ITEM_CATEGORIES } from "@/lib/constants";
 import type { ItemCategory, ReportType } from "@/lib/constants";
@@ -28,6 +28,12 @@ export function ReportSearchToolbar({
   locations,
 }: ReportSearchToolbarProps) {
   const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    document.body.classList.add("search-open");
+    return () => document.body.classList.remove("search-open");
+  }, [searchOpen]);
 
   function applySort(sort: "latest" | "oldest", form: HTMLFormElement | null) {
     if (!form) return;
@@ -79,7 +85,7 @@ export function ReportSearchToolbar({
           </button>
           <form action={action} method="get" className="search-focus-form">
             <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="11" cy="11" r="7" /><path d="m16 16 4 4" /></svg>
-            <input autoFocus type="search" name="q" defaultValue={queryText} placeholder="Cari nama barang atau lokasi..." aria-label="Cari nama barang atau lokasi" />
+            <input autoFocus type="search" name="q" defaultValue={queryText} placeholder="Cari barang atau lokasi..." aria-label="Cari nama barang atau lokasi" />
             {selectedType ? <input type="hidden" name="type" value={selectedType} /> : null}
             {selectedCategory ? <input type="hidden" name="category" value={selectedCategory} /> : null}
             {locationId ? <input type="hidden" name="location" value={locationId} /> : null}
