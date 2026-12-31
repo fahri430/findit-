@@ -122,6 +122,17 @@ const REPORT_SELECT = `
   JOIN app_users u ON u.id = r.owner_id
 `;
 
+const getCachedLatestReports = unstable_cache(async (): Promise<ReportSummary[]> => {
+  const res = await query<ReportRow>(
+    `${REPORT_SELECT} ORDER BY r.created_at DESC LIMIT 11`
+  );
+  return res.rows.map(mapReport);
+}, ["latest-reports"], { revalidate: 15 });
+
+export async function getLatestReports(): Promise<ReportSummary[]> {
+  return getCachedLatestReports();
+}
+
 export async function getHomeStats(): Promise<{
   lostCount: number;
   foundCount: number;

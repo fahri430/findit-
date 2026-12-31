@@ -6,7 +6,7 @@ import { ReportCard } from "@/components/ReportCard";
 import { ReportSearchToolbar } from "@/components/ReportSearchToolbar";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ITEM_CATEGORIES, ItemCategory, ReportType } from "@/lib/constants";
-import { getExploreStats, getLocations, searchReports } from "@/lib/queries";
+import { getExploreStats, getLatestReports, getLocations, searchReports } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -42,8 +42,11 @@ export default async function ReportsPage({
   const pageNumber = /^\d+$/.test(params.page ?? "") ? Math.max(1, Number(params.page)) : 1;
   const pageOffset = (pageNumber - 1) * 10;
   const hasCriteria = Boolean(queryText.trim() || selectedType || selectedCategory || locationId || selectedDate);
+  const reportRowsPromise = !hasCriteria && pageOffset === 0 && (selectedSort === "" || selectedSort === "latest")
+    ? getLatestReports()
+    : searchReports(queryText, selectedType, selectedCategory, locationId, selectedDate, selectedSort, 11, pageOffset);
   const [reportRows, locations, stats] = await Promise.all([
-    searchReports(queryText, selectedType, selectedCategory, locationId, selectedDate, selectedSort, 11, pageOffset),
+    reportRowsPromise,
     getLocations(),
     getExploreStats(),
   ]);
