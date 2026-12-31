@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 
 export interface NavbarUser {
   id: number;
@@ -14,6 +15,7 @@ interface NavbarProps {
   user: NavbarUser | null;
   unreadCount: number;
   variant?: "site" | "auth";
+  searchControls?: ReactNode;
 }
 
 function NavigationIcon({ name }: { name: "home" | "reports" | "claims" | "profile" | "notification" }) {
@@ -44,7 +46,7 @@ function NavigationIcon({ name }: { name: "home" | "reports" | "claims" | "profi
   return <svg {...shared}><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></svg>;
 }
 
-export function Navbar({ user, unreadCount, variant = "site" }: NavbarProps) {
+export function Navbar({ user, unreadCount, variant = "site", searchControls }: NavbarProps) {
   const pathname = usePathname();
 
   if (variant === "auth") {
@@ -74,6 +76,7 @@ export function Navbar({ user, unreadCount, variant = "site" }: NavbarProps) {
           </Link>
         </div>
         <div className="nav-actions">
+          {searchControls}
           {user ? (
             <Link href="/notifications" className="top-notification-link" aria-label={`Notifikasi${unreadCount > 0 ? `, ${unreadCount} belum dibaca` : ""}`} title="Notifikasi">
               <NavigationIcon name="notification" />

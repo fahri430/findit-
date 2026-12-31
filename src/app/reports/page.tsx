@@ -67,8 +67,7 @@ export default async function ReportsPage({
 
   return (
     <>
-      <SiteHeader />
-      <main className="page-shell reports-page-shell">
+      <SiteHeader searchControls={
         <ReportSearchToolbar
           queryText={queryText}
           selectedType={selectedType}
@@ -78,7 +77,8 @@ export default async function ReportsPage({
           selectedSort={selectedSort}
           locations={locations}
         />
-
+      } />
+      <main className="page-shell reports-page-shell">
         <Alerts success={params.success} error={params.error} />
 
         <section className="stats-strip report-stats" aria-label="Ringkasan laporan">

@@ -22,7 +22,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader searchControls={<ReportSearchToolbar locations={locations} />} />
       <main>
         <section className="hero">
           <div className="hero-copy">
@@ -83,10 +83,6 @@ export default async function HomePage() {
             <strong>{returnedCount}</strong>
             <span>barang dikembalikan</span>
           </div>
-        </section>
-
-        <section className="home-search-section" aria-label="Cari dan filter laporan">
-          <ReportSearchToolbar locations={locations} />
         </section>
 
         <section className="section-block recent-section">
