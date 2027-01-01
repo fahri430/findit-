@@ -34,7 +34,7 @@ export default async function MyReportsPage({
           <span>
             <strong>{reports.length}</strong> laporan dibuat
           </span>
-          <Link className="button button-primary" href="/reports/new">
+          <Link className="button button-primary button-small" href="/reports/new">
             ＋ Buat laporan
           </Link>
         </div>
