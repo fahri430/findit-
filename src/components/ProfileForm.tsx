@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { ActionState, updateProfileAction } from "@/app/actions";
 import { STUDY_PROGRAMS } from "@/lib/constants";
 
@@ -22,6 +21,10 @@ export function ProfileForm({
     updateProfileAction,
     initialState
   );
+  const [fullName, setFullName] = useState(initialFullName);
+  const [nim, setNim] = useState(initialNim);
+  const nameChanged = fullName !== initialFullName;
+  const nimChanged = nim !== initialNim;
   const hasLegacyProgram =
     Boolean(initialStudyProgram) &&
     !STUDY_PROGRAMS.includes(
@@ -47,11 +50,19 @@ export function ProfileForm({
             <input
               type="text"
               name="fullName"
-              defaultValue={initialFullName}
+              value={fullName}
+              onChange={(event) => setFullName(event.currentTarget.value)}
               maxLength={100}
               required
+              disabled={pending}
             />
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" /></svg>
+            {nameChanged ? (
+              <button className="profile-field-action" type="submit" aria-label="Simpan nama lengkap" title="Simpan nama lengkap" disabled={pending}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+              </button>
+            ) : (
+              <svg className="profile-pencil-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" /></svg>
+            )}
           </div>
         </label>
         <label className="field">
@@ -60,11 +71,19 @@ export function ProfileForm({
             <input
               type="text"
               name="nim"
-              defaultValue={initialNim}
+              value={nim}
+              onChange={(event) => setNim(event.currentTarget.value)}
               maxLength={40}
               required
+              disabled={pending}
             />
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" /></svg>
+            {nimChanged ? (
+              <button className="profile-field-action" type="submit" aria-label="Simpan NIM" title="Simpan NIM" disabled={pending}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+              </button>
+            ) : (
+              <svg className="profile-pencil-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" /></svg>
+            )}
           </div>
         </label>
         <label className="field">
@@ -73,6 +92,8 @@ export function ProfileForm({
             name="studyProgram"
             defaultValue={initialStudyProgram}
             required
+            disabled={pending}
+            onChange={(event) => event.currentTarget.form?.requestSubmit()}
           >
             <option value="" disabled>
               Pilih program studi
@@ -87,18 +108,6 @@ export function ProfileForm({
             ))}
           </select>
         </label>
-        <div className="form-actions">
-          <Link className="text-link" href="/">
-            Batal
-          </Link>
-          <button
-            type="submit"
-            className="button button-primary"
-            disabled={pending}
-          >
-            {pending ? "Menyimpan..." : "Simpan profil"}
-          </button>
-        </div>
       </form>
     </>
   );
