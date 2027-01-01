@@ -31,6 +31,7 @@ h1, h2, h3, .brand { font-family: var(--font-manrope), 'Manrope', sans-serif; }
 .brand small { color: var(--muted); font-family: var(--font-dm-sans), 'DM Sans', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; }
 .brand-dot { color: var(--accent); }
 .nav-brand-group { display: flex; align-items: center; gap: 10px; }
+.notification-page-title { margin: 0; color: var(--ink); font-family: var(--font-manrope), 'Manrope', sans-serif; font-size: 19px; font-weight: 700; letter-spacing: -.4px; }
 .nav-back { display: inline-grid; width: 34px; height: 34px; place-items: center; color: var(--ink); background: transparent; border: 0; border-radius: 8px; text-decoration: none; transition: background .18s ease, color .18s ease; }
 .nav-back:hover { background: var(--soft-primary); color: var(--primary); }
 .nav-toggle, .nav-backdrop, .sidebar-head, .sidebar-user, .sidebar-footer { display: none; }
@@ -361,6 +362,7 @@ body.search-open .bottom-nav { display: none; }
     .nav-actions { gap: 4px; }
     .nav-actions:has(.search-toolbar) { gap: 1px; }
     .brand { font-size: 16px; }
+    .notification-page-title { font-size: 17px; }
     .nav-icon-button, .search-toolbar .report-sort > summary, .search-toolbar .report-filter > summary { width: 37px; height: 42px; }
     .bottom-nav { justify-content: space-around; gap: 0; padding-right: 8px; padding-left: 8px; }
     .bottom-nav a { min-width: 0; flex: 1; padding-right: 2px; padding-left: 2px; }

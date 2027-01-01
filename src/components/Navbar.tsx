@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
 export interface NavbarUser {
@@ -48,6 +48,8 @@ function NavigationIcon({ name }: { name: "home" | "reports" | "claims" | "profi
 
 export function Navbar({ user, unreadCount, variant = "site", searchControls }: NavbarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+  const isNotificationsPage = pathname.startsWith("/notifications");
 
   if (variant === "auth") {
     return (
@@ -71,13 +73,25 @@ export function Navbar({ user, unreadCount, variant = "site", searchControls }: 
     <>
       <header className="site-header">
         <div className="nav-brand-group">
-          <Link className="brand" href={user ? "/reports" : "/"} aria-label="FindIt beranda">
-            <span>findit<span className="brand-dot">.</span></span>
-          </Link>
+          {isNotificationsPage ? (
+            <>
+              <button className="nav-back" type="button" aria-label="Kembali ke halaman sebelumnya" onClick={() => router.back()}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12" />
+                  <polyline points="12 19 5 12 12 5" />
+                </svg>
+              </button>
+              <h1 className="notification-page-title">Notifikasi</h1>
+            </>
+          ) : (
+            <Link className="brand" href={user ? "/reports" : "/"} aria-label="FindIt beranda">
+              <span>findit<span className="brand-dot">.</span></span>
+            </Link>
+          )}
         </div>
         <div className="nav-actions">
           {searchControls}
-          {user ? (
+          {user && !isNotificationsPage ? (
             <Link href="/notifications" className="top-notification-link" aria-label={`Notifikasi${unreadCount > 0 ? `, ${unreadCount} belum dibaca` : ""}`} title="Notifikasi">
               <NavigationIcon name="notification" />
               {unreadCount > 0 ? <span className="notification-badge">{unreadCount}</span> : null}
@@ -89,7 +103,7 @@ export function Navbar({ user, unreadCount, variant = "site", searchControls }: 
           )}
         </div>
       </header>
-      {user ? (
+      {user && !isNotificationsPage ? (
         <nav className="bottom-nav" aria-label="Navigasi utama">
           <Link href="/reports" prefetch className={pathname === "/reports" ? "is-active" : ""} aria-current={pathname === "/reports" ? "page" : undefined}>
             <NavigationIcon name="home" /><span>Home</span>
