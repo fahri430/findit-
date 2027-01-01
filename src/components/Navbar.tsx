@@ -96,11 +96,7 @@ export function Navbar({ user, unreadCount, variant = "site", searchControls }: 
               <NavigationIcon name="notification" />
               {unreadCount > 0 ? <span className="notification-badge">{unreadCount}</span> : null}
             </Link>
-          ) : (
-            <>
-              <Link className="nav-login" href="/login">Login</Link>
-            </>
-          )}
+          ) : null}
         </div>
       </header>
       {user && !isNotificationsPage ? (
