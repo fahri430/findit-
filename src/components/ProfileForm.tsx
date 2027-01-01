@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { ActionState, updateProfileAction } from "@/app/actions";
 import { STUDY_PROGRAMS } from "@/lib/constants";
 
@@ -25,6 +25,17 @@ export function ProfileForm({
   const [nim, setNim] = useState(initialNim);
   const nameChanged = fullName !== initialFullName;
   const nimChanged = nim !== initialNim;
+
+  useEffect(() => {
+    if (!nameChanged && !nimChanged) return;
+    const cancelOnOutsideClick = (event: PointerEvent) => {
+      if (event.target instanceof Element && event.target.closest(".profile-field-action")) return;
+      setFullName(initialFullName);
+      setNim(initialNim);
+    };
+    document.addEventListener("pointerdown", cancelOnOutsideClick);
+    return () => document.removeEventListener("pointerdown", cancelOnOutsideClick);
+  }, [initialFullName, initialNim, nameChanged, nimChanged]);
   const hasLegacyProgram =
     Boolean(initialStudyProgram) &&
     !STUDY_PROGRAMS.includes(
