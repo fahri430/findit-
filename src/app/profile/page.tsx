@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { logoutAction } from "@/app/actions";
 import { ProfileForm } from "@/components/ProfileForm";
+import { ReportCard } from "@/components/ReportCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { requireUser } from "@/lib/auth";
+import { formatDateTime } from "@/lib/constants";
+import { getSavedReports, getUserComments } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -12,6 +16,10 @@ export const metadata: Metadata = {
 
 export default async function ProfilePage() {
   const user = await requireUser();
+  const [savedReports, comments] = await Promise.all([
+    getSavedReports(user.id),
+    getUserComments(user.id),
+  ]);
 
   return (
     <>
@@ -32,6 +40,34 @@ export default async function ProfilePage() {
             initialNim={user.nim ?? ""}
             initialStudyProgram={user.studyProgram ?? ""}
           />
+          <section className="profile-activity-section">
+            <h2>Postingan tersimpan</h2>
+            {savedReports.length > 0 ? (
+              <div className="profile-saved-grid">
+                {savedReports.map((report) => (
+                  <ReportCard key={report.id} report={report} layout="home" isSaved />
+                ))}
+              </div>
+            ) : (
+              <p className="profile-activity-empty">Belum ada postingan yang disimpan.</p>
+            )}
+          </section>
+          <section className="profile-activity-section">
+            <h2>Komentar saya</h2>
+            {comments.length > 0 ? (
+              <div className="profile-comment-list">
+                {comments.map((comment) => (
+                  <article className="profile-comment-item" key={comment.id}>
+                    <Link href={`/reports/${comment.reportId}`}>{comment.reportTitle}</Link>
+                    <p>{comment.message || (comment.imagePath ? "Komentar dengan lampiran gambar" : "Komentar kosong")}</p>
+                    <small>{formatDateTime(comment.createdAt)}</small>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <p className="profile-activity-empty">Belum ada komentar yang kamu tulis.</p>
+            )}
+          </section>
           <form className="profile-logout-form" action={logoutAction}>
             <button className="button button-outline" type="submit">Logout</button>
           </form>

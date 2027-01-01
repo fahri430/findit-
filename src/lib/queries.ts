@@ -42,6 +42,15 @@ export interface CommentItem {
   createdAt: Date;
 }
 
+export interface UserCommentItem {
+  id: number;
+  reportId: number;
+  reportTitle: string;
+  message: string | null;
+  imagePath: string | null;
+  createdAt: Date;
+}
+
 export interface ClaimItem {
   id: number;
   reportId: number;
@@ -255,6 +264,57 @@ export async function getMyReports(userId: number): Promise<ReportSummary[]> {
     [userId]
   );
   return res.rows.map(mapReport);
+}
+
+export async function getSavedReportIds(
+  userId: number,
+  reportIds: number[]
+): Promise<Set<number>> {
+  if (reportIds.length === 0) return new Set();
+  const res = await query<{ report_id: string | number }>(
+    `SELECT report_id FROM saved_reports
+     WHERE user_id = $1 AND report_id = ANY($2::bigint[])`,
+    [userId, reportIds]
+  );
+  return new Set(res.rows.map((row) => Number(row.report_id)));
+}
+
+export async function getSavedReports(userId: number): Promise<ReportSummary[]> {
+  const res = await query<ReportRow>(
+    `${REPORT_SELECT}
+     JOIN saved_reports s ON s.report_id = r.id
+     WHERE s.user_id = $1
+     ORDER BY s.saved_at DESC`,
+    [userId]
+  );
+  return res.rows.map(mapReport);
+}
+
+export async function getUserComments(userId: number): Promise<UserCommentItem[]> {
+  const res = await query<{
+    id: string | number;
+    report_id: string | number;
+    report_title: string;
+    message: string | null;
+    image_path: string | null;
+    created_at: Date;
+  }>(
+    `SELECT c.id, c.report_id, r.title AS report_title, c.message,
+            c.image_path, c.created_at
+     FROM report_comments c
+     JOIN item_reports r ON r.id = c.report_id
+     WHERE c.author_id = $1
+     ORDER BY c.created_at DESC`,
+    [userId]
+  );
+  return res.rows.map((row) => ({
+    id: Number(row.id),
+    reportId: Number(row.report_id),
+    reportTitle: row.report_title,
+    message: row.message,
+    imagePath: row.image_path,
+    createdAt: new Date(row.created_at),
+  }));
 }
 
 export async function getReportById(id: number): Promise<ReportSummary | null> {

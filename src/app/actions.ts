@@ -146,6 +146,34 @@ export async function updateProfileAction(
   }
 }
 
+export async function toggleSavedReportAction(reportId: number): Promise<void> {
+  const user = await requireUser();
+  const report = await query<{ id: string | number }>(
+    `SELECT id FROM item_reports WHERE id = $1`,
+    [reportId]
+  );
+  if (report.rows.length === 0) {
+    redirect(`/reports?error=${encodeURIComponent("Laporan tidak ditemukan.")}`);
+  }
+
+  const removed = await query<{ report_id: string | number }>(
+    `DELETE FROM saved_reports WHERE user_id = $1 AND report_id = $2 RETURNING report_id`,
+    [user.id, reportId]
+  );
+  if (removed.rows.length === 0) {
+    await query(
+      `INSERT INTO saved_reports (user_id, report_id) VALUES ($1, $2)
+       ON CONFLICT (user_id, report_id) DO NOTHING`,
+      [user.id, reportId]
+    );
+  }
+
+  revalidatePath("/");
+  revalidatePath("/reports");
+  revalidatePath("/my-reports");
+  revalidatePath("/profile");
+}
+
 export async function createReportAction(
   _prevState: ActionState,
   formData: FormData

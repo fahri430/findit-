@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { ReportCard } from "@/components/ReportCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { requireUser } from "@/lib/auth";
-import { getMyReports } from "@/lib/queries";
+import { getMyReports, getSavedReportIds } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +23,7 @@ export default async function MyReportsPage({
     getMyReports(user.id),
     searchParams,
   ]);
+  const savedReportIds = await getSavedReportIds(user.id, reports.map((report) => report.id));
 
   return (
     <>
@@ -42,7 +43,7 @@ export default async function MyReportsPage({
         {reports.length > 0 ? (
           <div className="report-grid">
             {reports.map((report) => (
-              <ReportCard key={report.id} report={report} compactStatus />
+              <ReportCard key={report.id} report={report} compactStatus isSaved={savedReportIds.has(report.id)} />
             ))}
           </div>
         ) : (

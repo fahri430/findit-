@@ -5,8 +5,9 @@ import { Footer } from "@/components/Footer";
 import { ReportCard } from "@/components/ReportCard";
 import { ReportSearchToolbar } from "@/components/ReportSearchToolbar";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getCurrentUser } from "@/lib/auth";
 import { ITEM_CATEGORIES, ItemCategory, ReportType } from "@/lib/constants";
-import { getExploreStats, getLatestReports, getLocations, searchReports } from "@/lib/queries";
+import { getExploreStats, getLatestReports, getLocations, getSavedReportIds, searchReports } from "@/lib/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -45,13 +46,17 @@ export default async function ReportsPage({
   const reportRowsPromise = !hasCriteria && pageOffset === 0 && (selectedSort === "" || selectedSort === "latest")
     ? getLatestReports()
     : searchReports(queryText, selectedType, selectedCategory, locationId, selectedDate, selectedSort, 11, pageOffset);
-  const [reportRows, locations, stats] = await Promise.all([
+  const [reportRows, locations, stats, user] = await Promise.all([
     reportRowsPromise,
     getLocations(),
     getExploreStats(),
+    getCurrentUser(),
   ]);
   const hasMoreReports = reportRows.length > 10;
   const reports = reportRows.slice(0, 10);
+  const savedReportIds = user
+    ? await getSavedReportIds(user.id, reports.map((report) => report.id))
+    : new Set<number>();
   const reportSlides = Array.from({ length: Math.ceil(reports.length / 2) }, (_, index) =>
     reports.slice(index * 2, index * 2 + 2)
   );
@@ -103,7 +108,7 @@ export default async function ReportsPage({
             <div className="home-report-carousel report-page-carousel" aria-label="Laporan, geser ke kiri untuk melihat berikutnya" tabIndex={0}>
               {reportSlides.map((slide, index) => (
                 <div className="home-report-slide" key={`slide-${index}`}>
-                  {slide.map((report) => <ReportCard key={report.id} report={report} layout="home" />)}
+                  {slide.map((report) => <ReportCard key={report.id} report={report} layout="home" isSaved={savedReportIds.has(report.id)} />)}
                 </div>
               ))}
             </div>

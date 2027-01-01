@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { toggleSavedReportAction } from "@/app/actions";
 import {
   abbreviate,
   categoryIcon,
@@ -14,6 +15,7 @@ interface ReportCardProps {
   compactStatus?: boolean;
   foundLabel?: string;
   layout?: "default" | "home";
+  isSaved?: boolean;
 }
 
 export function ReportCard({
@@ -22,7 +24,24 @@ export function ReportCard({
   compactStatus = false,
   foundLabel = "Ditemukan",
   layout = "default",
+  isSaved = false,
 }: ReportCardProps) {
+  const saveButton = (
+    <form className="save-report-form" action={toggleSavedReportAction.bind(null, report.id)}>
+      <button
+        className={`save-report-button${isSaved ? " is-saved" : ""}`}
+        type="submit"
+        aria-label={isSaved ? `Hapus ${report.title} dari simpanan` : `Simpan ${report.title}`}
+        aria-pressed={isSaved}
+        title={isSaved ? "Hapus dari simpanan" : "Simpan laporan"}
+      >
+        <svg viewBox="0 0 24 24" fill={isSaved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 4.75h12v15l-6-4-6 4z" />
+        </svg>
+      </button>
+    </form>
+  );
+
   if (layout === "home") {
     return (
       <article className="report-card home-report-card">
@@ -39,6 +58,7 @@ export function ReportCard({
         <div className="home-report-card-body">
           <div className="home-report-title-row">
             <h3><Link href={`/reports/${report.id}`}>{report.title}</Link></h3>
+            {saveButton}
           </div>
           <div className="home-report-details">
             <div className="home-report-detail">
@@ -82,9 +102,10 @@ export function ReportCard({
           <span>{categoryLabel(report.category)}</span>
           <span>{reportStatusLabel(report.status, compactStatus)}</span>
         </div>
-        <h3>
-          <Link href={`/reports/${report.id}`}>{report.title}</Link>
-        </h3>
+        <div className="report-card-title-row">
+          <h3><Link href={`/reports/${report.id}`}>{report.title}</Link></h3>
+          {saveButton}
+        </div>
         <p className="report-location">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
           <span>{report.locationName}</span>
