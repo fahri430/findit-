@@ -43,23 +43,29 @@ export function ProfileForm({
       <form action={formAction} className="stack-form">
         <label className="field">
           <span>Nama lengkap</span>
-          <input
-            type="text"
-            name="fullName"
-            defaultValue={initialFullName}
-            maxLength={100}
-            required
-          />
+          <div className="profile-input-with-icon">
+            <input
+              type="text"
+              name="fullName"
+              defaultValue={initialFullName}
+              maxLength={100}
+              required
+            />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" /></svg>
+          </div>
         </label>
         <label className="field">
           <span>NIM</span>
-          <input
-            type="text"
-            name="nim"
-            defaultValue={initialNim}
-            maxLength={40}
-            required
-          />
+          <div className="profile-input-with-icon">
+            <input
+              type="text"
+              name="nim"
+              defaultValue={initialNim}
+              maxLength={40}
+              required
+            />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z" /></svg>
+          </div>
         </label>
         <label className="field">
           <span>Program studi</span>

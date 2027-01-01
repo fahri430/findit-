@@ -27,19 +27,13 @@ export default async function ProfilePage() {
           </div>
         </header>
         <section className="profile-editor">
-          <div className="profile-editor-heading">
-            <div>
-              <h2>Informasi profil</h2>
-              <p>Perbarui data yang tampil bersama laporanmu.</p>
-            </div>
-          </div>
           <ProfileForm
             initialFullName={user.fullName}
             initialNim={user.nim ?? ""}
             initialStudyProgram={user.studyProgram ?? ""}
           />
           <form className="profile-logout-form" action={logoutAction}>
-            <button className="button button-outline" type="submit">Keluar dari akun</button>
+            <button className="button button-outline" type="submit">Logout</button>
           </form>
         </section>
       </main>
