@@ -284,7 +284,8 @@ export async function getSavedReports(userId: number): Promise<ReportSummary[]> 
     `${REPORT_SELECT}
      JOIN saved_reports s ON s.report_id = r.id
      WHERE s.user_id = $1
-     ORDER BY s.saved_at DESC`,
+     ORDER BY s.saved_at DESC
+     LIMIT 20`,
     [userId]
   );
   return res.rows.map(mapReport);
@@ -304,7 +305,8 @@ export async function getUserComments(userId: number): Promise<UserCommentItem[]
      FROM report_comments c
      JOIN item_reports r ON r.id = c.report_id
      WHERE c.author_id = $1
-     ORDER BY c.created_at DESC`,
+     ORDER BY c.created_at DESC
+     LIMIT 20`,
     [userId]
   );
   return res.rows.map((row) => ({

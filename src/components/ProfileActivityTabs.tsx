@@ -1,17 +1,29 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
 interface ProfileActivityTabsProps {
+  activeTab: "saved" | "comments" | null;
   savedContent: ReactNode;
   commentsContent: ReactNode;
 }
 
 export function ProfileActivityTabs({
+  activeTab,
   savedContent,
   commentsContent,
 }: ProfileActivityTabsProps) {
-  const [activeTab, setActiveTab] = useState<"saved" | "comments" | null>(null);
+  const router = useRouter();
+  const pathname = usePathname();
+
+  function selectTab(tab: "saved" | "comments") {
+    if (activeTab === tab) {
+      router.replace(pathname, { scroll: false });
+      return;
+    }
+    router.push(`${pathname}?activity=${tab}`, { scroll: false });
+  }
 
   return (
     <div className="profile-activity">
@@ -23,7 +35,7 @@ export function ProfileActivityTabs({
           aria-label="Postingan tersimpan"
           aria-selected={activeTab === "saved"}
           aria-controls="profile-saved-panel"
-          onClick={() => setActiveTab(activeTab === "saved" ? null : "saved")}
+          onClick={() => selectTab("saved")}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M6 4.75h12v15l-6-4-6 4z" fill="currentColor" />
@@ -36,7 +48,7 @@ export function ProfileActivityTabs({
           aria-label="Komentar saya"
           aria-selected={activeTab === "comments"}
           aria-controls="profile-comments-panel"
-          onClick={() => setActiveTab(activeTab === "comments" ? null : "comments")}
+          onClick={() => selectTab("comments")}
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.5-.8L4 20l1.8-4.1a7.5 7.5 0 1 1 14.2-4.4Z" fill="currentColor" />

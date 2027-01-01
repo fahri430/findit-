@@ -15,11 +15,18 @@ export const metadata: Metadata = {
   title: "Profil saya — FindIt Campus",
 };
 
-export default async function ProfilePage() {
-  const user = await requireUser();
+export default async function ProfilePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ activity?: string }>;
+}) {
+  const [user, params] = await Promise.all([requireUser(), searchParams]);
+  const activeTab = params.activity === "saved" || params.activity === "comments"
+    ? params.activity
+    : null;
   const [savedReports, comments] = await Promise.all([
-    getSavedReports(user.id),
-    getUserComments(user.id),
+    activeTab === "saved" ? getSavedReports(user.id) : Promise.resolve([]),
+    activeTab === "comments" ? getUserComments(user.id) : Promise.resolve([]),
   ]);
 
   return (
@@ -42,6 +49,7 @@ export default async function ProfilePage() {
             initialStudyProgram={user.studyProgram ?? ""}
           />
           <ProfileActivityTabs
+            activeTab={activeTab}
             savedContent={savedReports.length > 0 ? (
               <div className="profile-saved-grid">
                 {savedReports.map((report) => (
