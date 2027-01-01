@@ -1,0 +1,59 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+
+interface ProfileActivityTabsProps {
+  savedContent: ReactNode;
+  commentsContent: ReactNode;
+}
+
+export function ProfileActivityTabs({
+  savedContent,
+  commentsContent,
+}: ProfileActivityTabsProps) {
+  const [activeTab, setActiveTab] = useState<"saved" | "comments" | null>(null);
+
+  return (
+    <div className="profile-activity">
+      <div className="profile-activity-tabs" role="tablist" aria-label="Aktivitas profil">
+        <button
+          className={activeTab === "saved" ? "is-active" : ""}
+          type="button"
+          role="tab"
+          aria-label="Postingan tersimpan"
+          aria-selected={activeTab === "saved"}
+          aria-controls="profile-saved-panel"
+          onClick={() => setActiveTab(activeTab === "saved" ? null : "saved")}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M6 4.75h12v15l-6-4-6 4z" />
+          </svg>
+        </button>
+        <button
+          className={activeTab === "comments" ? "is-active" : ""}
+          type="button"
+          role="tab"
+          aria-label="Komentar saya"
+          aria-selected={activeTab === "comments"}
+          aria-controls="profile-comments-panel"
+          onClick={() => setActiveTab(activeTab === "comments" ? null : "comments")}
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.5-.8L4 20l1.8-4.1a7.5 7.5 0 1 1 14.2-4.4Z" />
+            <path d="M8.5 11.5h7" />
+          </svg>
+        </button>
+      </div>
+      {activeTab === "saved" ? (
+        <section className="profile-activity-panel" id="profile-saved-panel" role="tabpanel" aria-label="Postingan tersimpan">
+          {savedContent}
+        </section>
+      ) : null}
+      {activeTab === "comments" ? (
+        <section className="profile-activity-panel" id="profile-comments-panel" role="tabpanel" aria-label="Komentar saya">
+          {commentsContent}
+        </section>
+      ) : null}
+    </div>
+  );
+}

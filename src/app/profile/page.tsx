@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { logoutAction } from "@/app/actions";
 import { ProfileForm } from "@/components/ProfileForm";
+import { ProfileActivityTabs } from "@/components/ProfileActivityTabs";
 import { ReportCard } from "@/components/ReportCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { requireUser } from "@/lib/auth";
@@ -40,9 +41,8 @@ export default async function ProfilePage() {
             initialNim={user.nim ?? ""}
             initialStudyProgram={user.studyProgram ?? ""}
           />
-          <section className="profile-activity-section">
-            <h2>Postingan tersimpan</h2>
-            {savedReports.length > 0 ? (
+          <ProfileActivityTabs
+            savedContent={savedReports.length > 0 ? (
               <div className="profile-saved-grid">
                 {savedReports.map((report) => (
                   <ReportCard key={report.id} report={report} layout="home" isSaved />
@@ -51,10 +51,7 @@ export default async function ProfilePage() {
             ) : (
               <p className="profile-activity-empty">Belum ada postingan yang disimpan.</p>
             )}
-          </section>
-          <section className="profile-activity-section">
-            <h2>Komentar saya</h2>
-            {comments.length > 0 ? (
+            commentsContent={comments.length > 0 ? (
               <div className="profile-comment-list">
                 {comments.map((comment) => (
                   <article className="profile-comment-item" key={comment.id}>
@@ -67,7 +64,7 @@ export default async function ProfilePage() {
             ) : (
               <p className="profile-activity-empty">Belum ada komentar yang kamu tulis.</p>
             )}
-          </section>
+          />
           <form className="profile-logout-form" action={logoutAction}>
             <button className="button button-outline" type="submit">Logout</button>
           </form>
