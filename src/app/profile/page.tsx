@@ -23,6 +23,7 @@ export default async function ProfilePage() {
           </span>
           <div>
             <strong>{user.fullName}</strong>
+            <span className="profile-summary-nim">NIM: {user.nim || "Belum diisi"}</span>
             <span>{user.email}</span>
           </div>
         </header>
