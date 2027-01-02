@@ -35,9 +35,9 @@ export function ReportCard({
           {report.imagePath ? (
             <img className="report-card-image" src={report.imagePath} alt={`Gambar ${report.title}`} loading="lazy" decoding="async" />
           ) : (
-            <svg className="home-report-placeholder-icon" viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="7" y="9" width="34" height="30" rx="4" /><circle cx="18" cy="20" r="3" /><path d="m10 34 10-9 6 5 5-4 7 8" />
-            </svg>
+            <span className="category-icon home-report-placeholder-icon" aria-hidden="true">
+              {categoryIcon(report.category)}
+            </span>
           )}
           <span className="report-type home-report-type">{report.type === "FOUND" ? "Ditemukan" : "Kehilangan"}</span>
         </div>
