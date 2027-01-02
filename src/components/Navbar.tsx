@@ -105,7 +105,7 @@ export function Navbar({ user, unreadCount, variant = "site", searchControls }: 
             <NavigationIcon name="home" /><span>Home</span>
           </Link>
           <Link href="/my-reports" prefetch className={pathname.startsWith("/my-reports") ? "is-active" : ""} aria-current={pathname.startsWith("/my-reports") ? "page" : undefined}>
-            <NavigationIcon name="reports" /><span>Laporan saya</span>
+            <NavigationIcon name="reports" /><span>Laporanku</span>
           </Link>
           <Link href="/claims" prefetch className={pathname.startsWith("/claims") ? "is-active" : ""} aria-current={pathname.startsWith("/claims") ? "page" : undefined}>
             <NavigationIcon name="claims" /><span>Klaim</span>
