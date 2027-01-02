@@ -28,18 +28,7 @@ export default async function NotificationsPage({
   return (
     <>
       <SiteHeader />
-      <main className="page-shell">
-        <section className="page-intro">
-          <p className="eyebrow">PEMBARUAN UNTUKMU</p>
-          <h1>
-            Notifikasi <em>FindIt.</em>
-          </h1>
-          <p>
-            Kami memberi tahu jika ada temuan yang mungkin cocok dengan barang
-            hilangmu.
-          </p>
-        </section>
-
+      <main className="page-shell notifications-page-shell">
         <Alerts success={sp.success} error={sp.error} />
 
         {notifications.length > 0 ? (
@@ -88,7 +77,6 @@ export default async function NotificationsPage({
           </section>
         ) : (
           <div className="empty-state">
-            <span className="empty-icon">✳</span>
             <h3>Belum ada notifikasi</h3>
             <p>Notifikasi kecocokan akan muncul di sini.</p>
             <Link className="button button-outline" href="/reports">

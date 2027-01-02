@@ -244,6 +244,7 @@ body.search-open .bottom-nav { display: none; }
 .home-search-section { max-width: 1200px; margin: auto; padding: 24px 36px 0; }
 .search-toolbar { position: relative; display: flex; width: auto; align-items: center; gap: 2px; margin: 0; }
 .reports-page-shell { padding-top: 22px; }
+.notifications-page-shell { padding-top: 22px; }
 .select-field { display: flex; min-width: 180px; align-items: center; padding: 0 12px; border-left: 1px solid var(--line); }
 .report-filter { position: relative; display: flex; flex: 0 0 auto; align-items: center; }
 .report-filter > summary { display: grid; width: 44px; height: 44px; place-items: center; color: var(--primary); background: var(--soft-primary); border: 0; border-radius: 7px; cursor: pointer; list-style: none; }
@@ -440,6 +441,7 @@ body.search-open .bottom-nav { display: none; }
     .help-banner h2 { font-size: 20px; }
     .site-footer { align-items: flex-start; flex-direction: column; gap: 10px; padding: 18px 20px; }
     .reports-page-shell { padding-top: 16px; }
+    .notifications-page-shell { padding-top: 16px; }
     .my-reports-page { padding-top: 16px; }
     .search-toolbar { gap: 0; margin: 0; }
     .report-sort-panel { right: -37px; }
