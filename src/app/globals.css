@@ -171,6 +171,9 @@ body.search-open .bottom-nav { display: none; }
 @media (hover: hover) and (pointer: fine) {
     .report-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 }
+@media (hover: none) {
+    .report-card:active { transform: translateY(-3px); box-shadow: var(--shadow); }
+}
 .report-illustration { position: relative; display: grid; min-height: 155px; place-items: center; overflow: hidden; }
 .illustration-found { background: linear-gradient(140deg, var(--soft-primary), #dfe5f6); }
 .illustration-lost { background: linear-gradient(140deg, #fdf1f8, var(--accent-soft)); }
