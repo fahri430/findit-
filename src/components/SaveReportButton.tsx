@@ -13,21 +13,31 @@ export function SaveReportButton({ reportId, reportTitle, isSaved }: SaveReportB
   const [saved, setSaved] = useState(isSaved);
   const savedRef = useRef(isSaved);
   const persistedRef = useRef(isSaved);
-  const saveQueue = useRef<Promise<void>>(Promise.resolve());
+  const syncingRef = useRef(false);
+
+  async function syncSavedState() {
+    if (syncingRef.current) return;
+    syncingRef.current = true;
+    while (savedRef.current !== persistedRef.current) {
+      const target = savedRef.current;
+      try {
+        await setSavedReportAction(reportId, target);
+        persistedRef.current = target;
+      } catch {
+        if (savedRef.current === target) {
+          savedRef.current = persistedRef.current;
+          setSaved(persistedRef.current);
+        }
+      }
+    }
+    syncingRef.current = false;
+  }
 
   function toggleSaved() {
     const nextSaved = !savedRef.current;
     savedRef.current = nextSaved;
     setSaved(nextSaved);
-    saveQueue.current = saveQueue.current.then(async () => {
-      await setSavedReportAction(reportId, nextSaved);
-      persistedRef.current = nextSaved;
-    }).catch(() => {
-      if (savedRef.current === nextSaved) {
-        savedRef.current = persistedRef.current;
-        setSaved(persistedRef.current);
-      }
-    });
+    void syncSavedState();
   }
 
   return (
