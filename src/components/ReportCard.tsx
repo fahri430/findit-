@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { toggleSavedReportAction } from "@/app/actions";
+import { SaveReportButton } from "@/components/SaveReportButton";
 import {
   abbreviate,
   categoryIcon,
@@ -26,21 +26,7 @@ export function ReportCard({
   layout = "default",
   isSaved = false,
 }: ReportCardProps) {
-  const saveButton = (
-    <form className="save-report-form" action={toggleSavedReportAction.bind(null, report.id)}>
-      <button
-        className={`save-report-button${isSaved ? " is-saved" : ""}`}
-        type="submit"
-        aria-label={isSaved ? `Hapus ${report.title} dari simpanan` : `Simpan ${report.title}`}
-        aria-pressed={isSaved}
-        title={isSaved ? "Hapus dari simpanan" : "Simpan laporan"}
-      >
-        <svg viewBox="0 0 24 24" fill={isSaved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M6 4.75h12v15l-6-4-6 4z" />
-        </svg>
-      </button>
-    </form>
-  );
+  const saveButton = <SaveReportButton reportId={report.id} reportTitle={report.title} isSaved={isSaved} />;
 
   if (layout === "home") {
     return (

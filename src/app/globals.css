@@ -181,9 +181,9 @@ body.search-open .bottom-nav { display: none; }
 .report-card h3 { margin: 11px 0 9px; font-size: 15px; letter-spacing: -.3px; }
 .report-card h3 a { text-decoration: none; }
 .report-card h3 a:hover { color: var(--primary); }
-.save-report-form { flex: 0 0 auto; margin: 0; }
 .save-report-button { display: grid; width: 30px; height: 30px; place-items: center; padding: 0; color: var(--muted); background: transparent; border: 0; border-radius: 5px; cursor: pointer; }
 .save-report-button:hover, .save-report-button.is-saved { color: var(--primary); }
+.save-report-button:disabled { cursor: progress; opacity: .85; }
 .save-report-button svg { width: 18px; height: 18px; }
 .report-card-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin: 11px 0 9px; }
 .report-card-title-row h3 { min-width: 0; margin: 0; }
