@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { logoutAction } from "@/app/actions";
 import { ProfileForm } from "@/components/ProfileForm";
 import { ProfileActivityTabs } from "@/components/ProfileActivityTabs";
+import { LogoutConfirmation } from "@/components/LogoutConfirmation";
 import { ReportCard } from "@/components/ReportCard";
 import { SiteHeader } from "@/components/SiteHeader";
 import { requireUser } from "@/lib/auth";
@@ -73,9 +73,7 @@ export default async function ProfilePage({
               <p className="profile-activity-empty">Belum ada komentar yang kamu tulis.</p>
             )}
           />
-          <form className="profile-logout-form" action={logoutAction}>
-            <button className="button button-primary" type="submit">Logout</button>
-          </form>
+          <LogoutConfirmation />
         </section>
       </main>
     </>

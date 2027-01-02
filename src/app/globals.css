@@ -102,6 +102,14 @@ body.search-open .bottom-nav { display: none; }
 .profile-page .field input:focus, .profile-page .field select:focus { border: 0; border-bottom: 1px solid var(--primary); box-shadow: none; }
 .profile-logout-form > .button { width: 130px; min-height: 40px; padding: 0 12px; font-size: 11px; }
 .profile-logout-form { display: flex; justify-content: flex-end; padding-top: 0; margin-top: 12px; border-top: 0; }
+.logout-confirm-backdrop { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.38); }
+.logout-confirm-dialog { width: min(520px, 100%); padding: 30px 28px 24px; background: #FFFFFF; border-radius: 20px; box-shadow: 0 18px 60px rgba(0,0,0,.18); }
+.logout-confirm-dialog h2 { margin: 0; color: var(--ink); font-family: var(--font-dm-sans), 'DM Sans', sans-serif; font-size: 20px; font-weight: 400; line-height: 1.45; }
+.logout-confirm-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.logout-confirm-actions form { margin: 0; }
+.logout-confirm-actions .button { width: 100%; min-height: 48px; border: 0; border-radius: 14px; font-size: 14px; }
+.logout-cancel-button { color: #222; background: #F1F1F1; }
+.logout-cancel-button:hover { background: #E9E9E9; }
 .profile-activity { padding-top: 8px; margin-top: 14px; border-top: 0; }
 .profile-activity-tabs { display: flex; align-items: center; justify-content: center; gap: 30px; margin-bottom: 18px; }
 .profile-activity-tabs button { display: grid; width: 42px; height: 42px; place-items: center; padding: 0; color: #111111; background: transparent; border: 0; cursor: pointer; }
