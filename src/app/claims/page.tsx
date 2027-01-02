@@ -34,7 +34,6 @@ export default async function ClaimsPage({
         <section className="claim-section">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">KLAIM SAYA</p>
               <h2>Barang yang saya klaim</h2>
             </div>
           </div>
@@ -65,7 +64,6 @@ export default async function ClaimsPage({
         <section className="claim-section">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">PERLU TINDAKANMU</p>
               <h2>Klaim barang temuanmu</h2>
             </div>
           </div>
