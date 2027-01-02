@@ -74,7 +74,7 @@ export default async function ProfilePage({
             )}
           />
           <form className="profile-logout-form" action={logoutAction}>
-            <button className="button button-outline" type="submit">Logout</button>
+            <button className="button button-primary" type="submit">Logout</button>
           </form>
         </section>
       </main>
