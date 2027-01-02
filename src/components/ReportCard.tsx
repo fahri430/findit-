@@ -1,8 +1,8 @@
 import Link from "next/link";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import { SaveReportButton } from "@/components/SaveReportButton";
 import {
   abbreviate,
-  categoryIcon,
   categoryLabel,
   formatDateOnly,
   reportStatusLabel,
@@ -35,9 +35,7 @@ export function ReportCard({
           {report.imagePath ? (
             <img className="report-card-image" src={report.imagePath} alt={`Gambar ${report.title}`} loading="lazy" decoding="async" />
           ) : (
-            <span className="category-icon home-report-placeholder-icon" aria-hidden="true">
-              {categoryIcon(report.category)}
-            </span>
+            <CategoryIcon category={report.category} className="category-icon home-report-placeholder-icon" />
           )}
           <span className="report-type home-report-type">{report.type === "FOUND" ? "Ditemukan" : "Kehilangan"}</span>
         </div>
@@ -77,7 +75,7 @@ export function ReportCard({
             decoding="async"
           />
         ) : (
-          <span className="category-icon">{categoryIcon(report.category)}</span>
+          <CategoryIcon category={report.category} className="category-icon" />
         )}
         <span className="report-type">
           {report.type === "FOUND" ? foundLabel : "Hilang"}
