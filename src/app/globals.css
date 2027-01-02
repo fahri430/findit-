@@ -53,6 +53,7 @@ body.nav-open { overflow: hidden; }
 .bottom-nav a.is-active span { font-weight: 800; }
 body:has(.bottom-nav) { padding-bottom: 78px; }
 body:has(.home-page-surface) { background: #FAFAFA; }
+body:has(.my-reports-page) { background: #FAFAFA; }
 .nav-actions:has(.search-toolbar) { gap: 9px; }
 .search-toolbar { position: relative; display: flex; width: auto; align-items: center; gap: 2px; margin: 0; }
 .nav-icon-button, .search-toolbar .report-sort > summary, .search-toolbar .report-filter > summary { display: grid; width: 40px; height: 42px; place-items: center; padding: 0; color: #171717; background: transparent; border: 0; outline: 0; cursor: pointer; list-style: none; }
@@ -227,6 +228,7 @@ body.search-open .bottom-nav { display: none; }
 .site-footer { min-height: 80px; gap: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
 .footer-brand { color: var(--ink); font-size: 16px; }
 .page-shell { min-height: 66vh; }
+.my-reports-page { padding-top: 22px; }
 .page-intro { margin: 14px 0 28px; }
 .page-intro .eyebrow { margin-bottom: 12px; }
 .page-intro h1 { font-size: clamp(36px, 4vw, 52px); }
@@ -430,6 +432,7 @@ body.search-open .bottom-nav { display: none; }
     .help-banner h2 { font-size: 20px; }
     .site-footer { align-items: flex-start; flex-direction: column; gap: 10px; padding: 18px 20px; }
     .reports-page-shell { padding-top: 16px; }
+    .my-reports-page { padding-top: 16px; }
     .search-toolbar { gap: 0; margin: 0; }
     .report-sort-panel { right: -37px; }
     .report-filter-panel { right: -1px; }

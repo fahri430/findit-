@@ -28,7 +28,7 @@ export default async function MyReportsPage({
   return (
     <>
       <SiteHeader />
-      <main className="page-shell">
+      <main className="page-shell my-reports-page">
         <Alerts success={sp.success} error={sp.error} />
 
         <div className="results-heading">
